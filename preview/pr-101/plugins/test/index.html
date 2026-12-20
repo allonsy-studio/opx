@@ -135,7 +135,9 @@ opx <span class="token builtin class-name">test</span> <span class="token parame
 </tr>
 </tbody>
 </table>
-<p>Each is a number from 0 to 100, and a metric you leave out isn't checked. With no thresholds, <code>--coverage</code> prints the table and passes. A value that isn't a percentage is ignored with a warning.</p>
+<p>Each is a number from 0 to 100, and a metric you leave out isn't checked. With no thresholds, <code>--coverage</code> prints the table and passes.</p>
+<p>A setting that isn't valid, such as <code>&quot;coverage&quot;: 98</code> or a value above 100, stops <code>opx test --coverage</code> with exit <code>1</code> before any test runs, so a typo can't switch a threshold off. Without <code>--coverage</code>, opx warns and carries on.</p>
+<p>A threshold on a metric that c8 measured nothing for also fails the run, rather than passing at 100%. That means c8 saw no source files: check <code>include</code> and <code>exclude</code> in <code>.c8rc.json</code>, and that your tests load your code in the test process.</p>
 <p>Settings turn the task on, so you don't also need <code>&quot;test&quot;: true</code>.</p>
 <p>c8 reads your own <code>.c8rc.json</code> for <code>include</code>, <code>exclude</code>, and similar options. opx sets the reporter and the report folder itself, so leave <code>reporter</code> and <code>reportsDir</code> alone.</p>
 <p>Because the plugin bundles c8, you don't install it. If your project already depends on <code>c8</code>, opx uses your copy.</p>
