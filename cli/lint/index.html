@@ -69,6 +69,7 @@
 				<li><a href="/opx/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/plugins/format/">format</a></li>
 				<li><a href="/opx/plugins/release/">release</a></li>
 			</ul>
 		</li>
@@ -104,13 +105,14 @@
 <tbody>
 <tr>
 <td><code>--fix</code></td>
-<td>Apply automatic fixes where the underlying tool supports it</td>
+<td>Apply automatic fixes where the underlying tool supports it. Formatters write their changes; without <code>--fix</code> they only check</td>
 </tr>
 </tbody>
 </table>
 <h2 id="behavior" tabindex="-1"><a class="header-anchor" href="#behavior">Behavior</a></h2>
 <ul>
-<li>Each plugin runs as its own pass, concurrently, and its output is printed as a labeled group.</li>
+<li>Plugins that format, such as <a href="../../plugins/format/">format</a>, run first, one at a time. The rest then run concurrently. When fixing, formatters run once more at the end, since a linter's fixes can leave code unformatted. Output is printed as labeled groups, formatters first.</li>
+<li>Every plugin runs even when an earlier one fails, so one run reports everything.</li>
 <li>Paths are forwarded to every plugin. A plugin skips paths it doesn't handle, so <code>opx lint README.md</code> only lints that file with the Markdown plugin.</li>
 <li>Files ignored by your <code>.gitignore</code> are ignored by the linters as well.</li>
 <li>If no linters are enabled, it prints a hint to run <code>opx init</code> and exits <code>0</code>.</li>

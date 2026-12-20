@@ -69,6 +69,7 @@
 				<li><a href="/opx/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/plugins/format/">format</a></li>
 				<li><a href="/opx/plugins/release/">release</a></li>
 			</ul>
 		</li>
@@ -137,6 +138,10 @@
 <td><code>lint</code>, <code>build</code>, <code>test</code>, or <code>release</code>. A command only runs detectors for its own concern.</td>
 </tr>
 <tr>
+<td><code>phase</code></td>
+<td>Optional. <code>format</code> or <code>check</code> (the default). See <a href="#phases">Phases</a>.</td>
+</tr>
+<tr>
 <td><code>fileTypes</code></td>
 <td>Extensions the detector handles</td>
 </tr>
@@ -163,6 +168,9 @@
 </tbody>
 </table>
 <p>Write report output through <code>ctx.write()</code> rather than <code>process.stdout</code>, so opx can group output from concurrent detectors. Read <code>ctx.fix</code> to know whether <code>--fix</code> was passed, and <code>ctx.config</code> for the user's settings.</p>
+<h2 id="phases" tabindex="-1"><a class="header-anchor" href="#phases">Phases</a></h2>
+<p>A detector that rewrites files, such as a formatter, sets <code>phase: &quot;format&quot;</code>. A command runs every <code>format</code> detector first, one at a time, on the same paths. Detectors without a phase, or with <code>phase: &quot;check&quot;</code>, run after them, concurrently. They then see the formatted files, so a linter doesn't report layout a formatter is about to change.</p>
+<p>A <code>format</code> detector writes when <code>ctx.fix</code> is set (<code>opx lint --fix</code>) and only checks otherwise, returning a non-zero exit code when a file needs formatting. Every detector runs even when an earlier one fails. When fixing, the <code>format</code> detectors run once more after the others, because a checker's fixes can leave code unformatted.</p>
 <h2 id="suggesting-cleanup" tabindex="-1"><a class="header-anchor" href="#suggesting-cleanup">Suggesting cleanup</a></h2>
 <p>A plugin often replaces tools a project already has, and it knows the exact tool version it ships. Implement <code>cleanup(ctx)</code> to say what the project can drop or update:</p>
 <pre class="language-ts"><code class="language-ts"><span class="token function-variable function">cleanup</span><span class="token operator">:</span> <span class="token punctuation">(</span>ctx<span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">[</span>

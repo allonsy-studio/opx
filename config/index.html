@@ -69,6 +69,7 @@
 				<li><a href="/opx/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/plugins/format/">format</a></li>
 				<li><a href="/opx/plugins/release/">release</a></li>
 			</ul>
 		</li>
@@ -92,11 +93,11 @@
 		<h1 data-pagefind-meta="title">Configuration</h1>
 		<p>opx reads <code>.opx/config.json</code> from the repository root. <a href="../cli/init/"><code>opx init</code></a> and <a href="../cli/enable/"><code>opx enable</code></a> write it; you <em>can</em> edit it by hand but you don't have to.</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"$schema"</span><span class="token operator">:</span> <span class="token string">"https://unpkg.com/@allons-y/opx/schema/config.json"</span><span class="token punctuation">,</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"js"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token property">"json"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token property">"md"</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-  <span class="token property">"release"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
-  <span class="token property">"test"</span><span class="token operator">:</span> <span class="token boolean">false</span>
+	<span class="token property">"$schema"</span><span class="token operator">:</span> <span class="token string">"https://unpkg.com/@allons-y/opx/schema/config.json"</span><span class="token punctuation">,</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"js"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token property">"json"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token property">"md"</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token property">"release"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+	<span class="token property">"test"</span><span class="token operator">:</span> <span class="token boolean">false</span>
 <span class="token punctuation">}</span></code></pre>
 <h2 id="keys" tabindex="-1"><a class="header-anchor" href="#keys">Keys</a></h2>
 <table>
@@ -173,13 +174,13 @@
 <h3 id="examples" tabindex="-1"><a class="header-anchor" href="#examples">Examples</a></h3>
 <p>Use your own ESLint flat config for JavaScript, and lint JSONC and JSON5 too:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-    <span class="token property">"js"</span><span class="token operator">:</span> <span class="token string">"./eslint.config.js"</span><span class="token punctuation">,</span>
-    <span class="token property">"json"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"dialects"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"jsonc"</span><span class="token punctuation">,</span> <span class="token string">"json5"</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
-  <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+		<span class="token property">"js"</span><span class="token operator">:</span> <span class="token string">"./eslint.config.js"</span><span class="token punctuation">,</span>
+		<span class="token property">"json"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"dialects"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"jsonc"</span><span class="token punctuation">,</span> <span class="token string">"json5"</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
+	<span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
-<p>The settings each plugin understands are documented on its page: <a href="../plugins/lint-js/">js</a>, <a href="../plugins/lint-ts/">ts</a>, <a href="../plugins/lint-json/">json</a>, <a href="../plugins/lint-md/">md</a>, <a href="../plugins/release/">release</a>.</p>
+<p>The settings each plugin understands are documented on its page: <a href="../plugins/format/">format</a>, <a href="../plugins/lint-js/">js</a>, <a href="../plugins/lint-ts/">ts</a>, <a href="../plugins/lint-json/">json</a>, <a href="../plugins/lint-md/">md</a>, <a href="../plugins/release/">release</a>.</p>
 <h2 id="defaults-%26-errors" tabindex="-1"><a class="header-anchor" href="#defaults-%26-errors">Defaults &amp; errors</a></h2>
 <ul>
 <li>If <code>.opx/config.json</code> doesn't exist, opx behaves as if every task were empty and <code>release</code> and <code>test</code> were <code>false</code>.</li>
@@ -188,11 +189,11 @@
 <h2 id="state-file" tabindex="-1"><a class="header-anchor" href="#state-file">State file</a></h2>
 <p><code>.opx/state.json</code> is written by opx for its own bookkeeping. You shouldn't need to edit it, and it shouldn't be committed.</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lastScanCommit"</span><span class="token operator">:</span> <span class="token string">"a1b2c3d"</span><span class="token punctuation">,</span>
-  <span class="token property">"deferrals"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-    <span class="token property">"md"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"branch"</span><span class="token operator">:</span> <span class="token string">"main"</span><span class="token punctuation">,</span> <span class="token property">"skipUntilDate"</span><span class="token operator">:</span> <span class="token string">"2026-10-07"</span><span class="token punctuation">,</span> <span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"later"</span> <span class="token punctuation">}</span>
-  <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lastScanCommit"</span><span class="token operator">:</span> <span class="token string">"a1b2c3d"</span><span class="token punctuation">,</span>
+	<span class="token property">"deferrals"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+		<span class="token property">"md"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"branch"</span><span class="token operator">:</span> <span class="token string">"main"</span><span class="token punctuation">,</span> <span class="token property">"skipUntilDate"</span><span class="token operator">:</span> <span class="token string">"2026-10-07"</span><span class="token punctuation">,</span> <span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"later"</span> <span class="token punctuation">}</span>
+	<span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <h2 id="see-also" tabindex="-1"><a class="header-anchor" href="#see-also">See also</a></h2>
 <ul>

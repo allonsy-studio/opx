@@ -69,6 +69,7 @@
 				<li><a href="/opx/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/plugins/format/">format</a></li>
 				<li><a href="/opx/plugins/release/">release</a></li>
 			</ul>
 		</li>
@@ -119,6 +120,10 @@
 <tr>
 <td><a href="/opx/api/type-aliases/DetectorId/">DetectorId</a></td>
 <td>A detector's package id, such as <code>@allons-y/opx-lint-js</code>.</td>
+</tr>
+<tr>
+<td><a href="/opx/api/type-aliases/DetectorPhase/">DetectorPhase</a></td>
+<td>When a detector runs within its task. <code>&quot;format&quot;</code> detectors run first, one at a time, on the same paths; <code>&quot;check&quot;</code> detectors run after them, in parallel.</td>
 </tr>
 <tr>
 <td><a href="/opx/api/type-aliases/DiffEntry/">DiffEntry</a></td>

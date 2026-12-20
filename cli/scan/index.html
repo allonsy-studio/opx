@@ -69,6 +69,7 @@
 				<li><a href="/opx/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/plugins/format/">format</a></li>
 				<li><a href="/opx/plugins/release/">release</a></li>
 			</ul>
 		</li>
@@ -118,21 +119,21 @@
 </table>
 <h2 id="json-output" tabindex="-1"><a class="header-anchor" href="#json-output">JSON output</a></h2>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"branch"</span><span class="token operator">:</span> <span class="token string">"main"</span><span class="token punctuation">,</span>
-  <span class="token property">"fileTypes"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">".js"</span><span class="token punctuation">,</span> <span class="token string">".json"</span><span class="token punctuation">,</span> <span class="token string">".md"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-  <span class="token property">"enabled"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"js"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-  <span class="token property">"suggestions"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
-    <span class="token punctuation">{</span>
-      <span class="token property">"shortName"</span><span class="token operator">:</span> <span class="token string">"md"</span><span class="token punctuation">,</span>
-      <span class="token property">"pkg"</span><span class="token operator">:</span> <span class="token string">"@allons-y/opx-lint-md"</span><span class="token punctuation">,</span>
-      <span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"Files matching md found in the committed tree."</span><span class="token punctuation">,</span>
-      <span class="token property">"installed"</span><span class="token operator">:</span> <span class="token boolean">true</span>
-    <span class="token punctuation">}</span>
-  <span class="token punctuation">]</span><span class="token punctuation">,</span>
-  <span class="token property">"needsPrompt"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"md"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
-  <span class="token property">"packageManager"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"yarn"</span><span class="token punctuation">,</span> <span class="token property">"certain"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"packageManager field"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-  <span class="token property">"install"</span><span class="token operator">:</span> <span class="token string">"yarn add -D @allons-y/opx-lint-md@beta"</span><span class="token punctuation">,</span>
-  <span class="token property">"setup"</span><span class="token operator">:</span> <span class="token string">"opx init --accept md"</span>
+	<span class="token property">"branch"</span><span class="token operator">:</span> <span class="token string">"main"</span><span class="token punctuation">,</span>
+	<span class="token property">"fileTypes"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">".js"</span><span class="token punctuation">,</span> <span class="token string">".json"</span><span class="token punctuation">,</span> <span class="token string">".md"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+	<span class="token property">"enabled"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"js"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+	<span class="token property">"suggestions"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+		<span class="token punctuation">{</span>
+			<span class="token property">"shortName"</span><span class="token operator">:</span> <span class="token string">"md"</span><span class="token punctuation">,</span>
+			<span class="token property">"pkg"</span><span class="token operator">:</span> <span class="token string">"@allons-y/opx-lint-md"</span><span class="token punctuation">,</span>
+			<span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"Files matching md found in the committed tree."</span><span class="token punctuation">,</span>
+			<span class="token property">"installed"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+		<span class="token punctuation">}</span>
+	<span class="token punctuation">]</span><span class="token punctuation">,</span>
+	<span class="token property">"needsPrompt"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"md"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+	<span class="token property">"packageManager"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"yarn"</span><span class="token punctuation">,</span> <span class="token property">"certain"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span> <span class="token property">"reason"</span><span class="token operator">:</span> <span class="token string">"packageManager field"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+	<span class="token property">"install"</span><span class="token operator">:</span> <span class="token string">"yarn add -D @allons-y/opx-lint-md@beta"</span><span class="token punctuation">,</span>
+	<span class="token property">"setup"</span><span class="token operator">:</span> <span class="token string">"opx init --accept md"</span>
 <span class="token punctuation">}</span></code></pre>
 <table>
 <thead>

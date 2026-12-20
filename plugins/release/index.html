@@ -69,6 +69,7 @@
 				<li><a href="/opx/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/plugins/format/">format</a></li>
 				<li><a href="/opx/plugins/release/" aria-current="page">release</a></li>
 			</ul>
 		</li>
@@ -123,7 +124,7 @@
 <pre class="language-sh"><code class="language-sh"><span class="token function">yarn</span> opx release init <span class="token parameter variable">--changelog</span></code></pre>
 <p>This sets <code>changelog</code> in <code>.changeset/config.json</code> and leaves every other field alone. It reads <code>repo</code> from the <code>repository</code> field in your root <code>package.json</code>. Or set it by hand:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"changelog"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"@allons-y/opx-release/changelog"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token property">"repo"</span><span class="token operator">:</span> <span class="token string">"acme/widgets"</span> <span class="token punctuation">}</span><span class="token punctuation">]</span>
+	<span class="token property">"changelog"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"@allons-y/opx-release/changelog"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token property">"repo"</span><span class="token operator">:</span> <span class="token string">"acme/widgets"</span> <span class="token punctuation">}</span><span class="token punctuation">]</span>
 <span class="token punctuation">}</span></code></pre>
 <p>Each entry reads like a sentence, with the PR (or commit) link and any thanks after it. 📝 marks the link:</p>
 <pre class="language-md"><code class="language-md"><span class="token list punctuation">-</span> Fix crash on empty config. (📝 <span class="token url">[<span class="token content">#12</span>](<span class="token url">https://github.com/acme/widgets/pull/12</span>)</span>) — thanks <span class="token url">[<span class="token content">@alice</span>](<span class="token url">https://github.com/alice</span>)</span>!</code></pre>
@@ -178,11 +179,11 @@ migration: Replace <span class="token code-snippet code keyword">`run`</span> wi
 
 <span class="token list punctuation">-</span> ✨ Rename the <span class="token code-snippet code keyword">`run`</span> option to <span class="token code-snippet code keyword">`exec`</span>. Closes <span class="token url">[<span class="token content">#4</span>](<span class="token url">https://github.com/acme/widgets/issues/4</span>)</span>. (📝 <span class="token url">[<span class="token content">#7</span>](<span class="token url">https://github.com/acme/widgets/pull/7</span>)</span>)
 
-  ```js
-  widgets({ exec: true });
-  ```
+<span class="token code keyword">    ```js
+    widgets({ exec: true });
+    ```</span>
 
-  <span class="token bold"><span class="token punctuation">**</span><span class="token content">To upgrade:</span><span class="token punctuation">**</span></span> Replace <span class="token code-snippet code keyword">`run`</span> with <span class="token code-snippet code keyword">`exec`</span> in your config.</code></pre>
+<span class="token code keyword">    **To upgrade:** Replace `run` with `exec` in your config.</span></code></pre>
 <p>A dependency bump shows the old and new versions, with a link to the diff between their tags:</p>
 <pre class="language-md"><code class="language-md"><span class="token list punctuation">-</span> Updated <span class="token code-snippet code keyword">`@acme/core`</span> 1.0.0 → 2.0.0 (<span class="token url">[<span class="token content">diff</span>](<span class="token url">https://github.com/acme/widgets/compare/@acme/core@1.0.0...@acme/core@2.0.0</span>)</span>)</code></pre>
 <p>Several dependencies share one bullet, one per line under it. Private packages have no tags, so they get no diff link. The link also 404s until both tags exist, for example before a package's first tagged release.</p>
@@ -193,11 +194,11 @@ migration: Replace <span class="token code-snippet code keyword">`run`</span> wi
 <h2 id="scripts" tabindex="-1"><a class="header-anchor" href="#scripts">Scripts</a></h2>
 <p>Add these to the root <code>package.json</code> so contributors and CI run the same commands:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-    <span class="token property">"changeset"</span><span class="token operator">:</span> <span class="token string">"opx release add"</span><span class="token punctuation">,</span>
-    <span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"opx release version &amp;&amp; yarn install --mode update-lockfile"</span><span class="token punctuation">,</span>
-    <span class="token property">"release"</span><span class="token operator">:</span> <span class="token string">"yarn build &amp;&amp; opx release publish"</span>
-  <span class="token punctuation">}</span>
+	<span class="token property">"scripts"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+		<span class="token property">"changeset"</span><span class="token operator">:</span> <span class="token string">"opx release add"</span><span class="token punctuation">,</span>
+		<span class="token property">"version"</span><span class="token operator">:</span> <span class="token string">"opx release version &amp;&amp; yarn install --mode update-lockfile"</span><span class="token punctuation">,</span>
+		<span class="token property">"release"</span><span class="token operator">:</span> <span class="token string">"yarn build &amp;&amp; opx release publish"</span>
+	<span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <p><code>yarn version</code> is Yarn's own command and ignores a script with that name, so run the script as <code>yarn run version</code>. The <code>yarn install</code> step refreshes the lockfile after the version bump, so an immutable install still passes in CI.</p>
 <h2 id="publishing-a-monorepo" tabindex="-1"><a class="header-anchor" href="#publishing-a-monorepo">Publishing a monorepo</a></h2>
@@ -242,7 +243,7 @@ migration: Replace <span class="token code-snippet code keyword">`run`</span> wi
 <h3 id="settings" tabindex="-1"><a class="header-anchor" href="#settings">Settings</a></h3>
 <p>Every step is on by default. Turn steps off in <code>.opx/config.json</code>, where <code>release</code> takes settings instead of <code>true</code>:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"release"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"githubReleases"</span><span class="token operator">:</span> <span class="token boolean">false</span> <span class="token punctuation">}</span>
+	<span class="token property">"release"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"githubReleases"</span><span class="token operator">:</span> <span class="token boolean">false</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <table>
 <thead>
@@ -284,41 +285,41 @@ migration: Replace <span class="token code-snippet code keyword">`run`</span> wi
 </ol>
 <p>Build before publishing; the <code>release</code> script under <a href="#scripts">Scripts</a> does. Other build folders, or keeping the major tag still, are settings:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"release"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"action"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"dist"</span><span class="token operator">:</span> <span class="token string">"build"</span><span class="token punctuation">,</span> <span class="token property">"majorTag"</span><span class="token operator">:</span> <span class="token boolean">false</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+	<span class="token property">"release"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"action"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"dist"</span><span class="token operator">:</span> <span class="token string">"build"</span><span class="token punctuation">,</span> <span class="token property">"majorTag"</span><span class="token operator">:</span> <span class="token boolean">false</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <p>An Action repository has one package. When git has no identity, as in a fresh CI checkout, the release commit is made as <code>github-actions[bot]</code>.</p>
 <h2 id="continuous-delivery" tabindex="-1"><a class="header-anchor" href="#continuous-delivery">Continuous delivery</a></h2>
 <p><a href="https://github.com/changesets/action"><code>changesets/action</code></a> opens a release pull request when changesets land on <code>main</code>. When that pull request merges, it runs <code>yarn release</code>, and <code>opx release publish</code> does the rest. Set <code>createGithubReleases: false</code>: opx creates the releases, and the action would otherwise try to create them a second time and fail.</p>
 <pre class="language-yaml"><code class="language-yaml"><span class="token key atrule">name</span><span class="token punctuation">:</span> Release
 <span class="token key atrule">on</span><span class="token punctuation">:</span>
-  <span class="token key atrule">push</span><span class="token punctuation">:</span>
-    <span class="token key atrule">branches</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>main<span class="token punctuation">]</span>
+    <span class="token key atrule">push</span><span class="token punctuation">:</span>
+        <span class="token key atrule">branches</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>main<span class="token punctuation">]</span>
 <span class="token key atrule">concurrency</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> github.workflow <span class="token punctuation">}</span><span class="token punctuation">}</span><span class="token punctuation">-</span>$<span class="token punctuation">{</span><span class="token punctuation">{</span> github.ref <span class="token punctuation">}</span><span class="token punctuation">}</span>
 <span class="token key atrule">jobs</span><span class="token punctuation">:</span>
-  <span class="token key atrule">release</span><span class="token punctuation">:</span>
-    <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
-    <span class="token key atrule">permissions</span><span class="token punctuation">:</span>
-      <span class="token key atrule">contents</span><span class="token punctuation">:</span> write       <span class="token comment"># version commits and tags</span>
-      <span class="token key atrule">pull-requests</span><span class="token punctuation">:</span> write  <span class="token comment"># the release pull request</span>
-      <span class="token key atrule">id-token</span><span class="token punctuation">:</span> write       <span class="token comment"># npm trusted publishing</span>
-    <span class="token key atrule">steps</span><span class="token punctuation">:</span>
-      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v6
-      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> corepack enable
-      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/setup<span class="token punctuation">-</span>node@v6
-        <span class="token key atrule">with</span><span class="token punctuation">:</span>
-          <span class="token key atrule">node-version-file</span><span class="token punctuation">:</span> .nvmrc
-          <span class="token key atrule">cache</span><span class="token punctuation">:</span> yarn
-      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn install <span class="token punctuation">-</span><span class="token punctuation">-</span>immutable
-      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> changesets/action@v1
-        <span class="token key atrule">with</span><span class="token punctuation">:</span>
-          <span class="token key atrule">version</span><span class="token punctuation">:</span> yarn run version
-          <span class="token key atrule">publish</span><span class="token punctuation">:</span> yarn release
-          <span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"chore(release): version packages"</span>
-          <span class="token key atrule">commit</span><span class="token punctuation">:</span> <span class="token string">"chore(release): version packages"</span>
-          <span class="token key atrule">commitMode</span><span class="token punctuation">:</span> github<span class="token punctuation">-</span>api
-          <span class="token key atrule">createGithubReleases</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>  <span class="token comment"># opx release publish makes them</span>
-        <span class="token key atrule">env</span><span class="token punctuation">:</span>
-          <span class="token key atrule">GITHUB_TOKEN</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> secrets.GITHUB_TOKEN <span class="token punctuation">}</span><span class="token punctuation">}</span></code></pre>
+    <span class="token key atrule">release</span><span class="token punctuation">:</span>
+        <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
+        <span class="token key atrule">permissions</span><span class="token punctuation">:</span>
+            <span class="token key atrule">contents</span><span class="token punctuation">:</span> write <span class="token comment"># version commits and tags</span>
+            <span class="token key atrule">pull-requests</span><span class="token punctuation">:</span> write <span class="token comment"># the release pull request</span>
+            <span class="token key atrule">id-token</span><span class="token punctuation">:</span> write <span class="token comment"># npm trusted publishing</span>
+        <span class="token key atrule">steps</span><span class="token punctuation">:</span>
+            <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v6
+            <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> corepack enable
+            <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/setup<span class="token punctuation">-</span>node@v6
+              <span class="token key atrule">with</span><span class="token punctuation">:</span>
+                  <span class="token key atrule">node-version-file</span><span class="token punctuation">:</span> .nvmrc
+                  <span class="token key atrule">cache</span><span class="token punctuation">:</span> yarn
+            <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn install <span class="token punctuation">-</span><span class="token punctuation">-</span>immutable
+            <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> changesets/action@v1
+              <span class="token key atrule">with</span><span class="token punctuation">:</span>
+                  <span class="token key atrule">version</span><span class="token punctuation">:</span> yarn run version
+                  <span class="token key atrule">publish</span><span class="token punctuation">:</span> yarn release
+                  <span class="token key atrule">title</span><span class="token punctuation">:</span> <span class="token string">"chore(release): version packages"</span>
+                  <span class="token key atrule">commit</span><span class="token punctuation">:</span> <span class="token string">"chore(release): version packages"</span>
+                  <span class="token key atrule">commitMode</span><span class="token punctuation">:</span> github<span class="token punctuation">-</span>api
+                  <span class="token key atrule">createGithubReleases</span><span class="token punctuation">:</span> <span class="token boolean important">false</span> <span class="token comment"># opx release publish makes them</span>
+              <span class="token key atrule">env</span><span class="token punctuation">:</span>
+                  <span class="token key atrule">GITHUB_TOKEN</span><span class="token punctuation">:</span> $<span class="token punctuation">{</span><span class="token punctuation">{</span> secrets.GITHUB_TOKEN <span class="token punctuation">}</span><span class="token punctuation">}</span></code></pre>
 <p><code>title</code> and <code>commit</code> give the release pull request and its commit a Conventional Commits message instead of the action's default, &quot;Version Packages&quot;. The workflow's token must be allowed to create pull requests (Settings → Actions → General). Or use a GitHub App token, so CI runs on the release pull request; this repository's <a href="https://github.com/allonsy-studio/opx/blob/main/.github/workflows/release.yml">release workflow</a> does that.</p>
 <h3 id="authenticating-to-npm" tabindex="-1"><a class="header-anchor" href="#authenticating-to-npm">Authenticating to npm</a></h3>
 <p>Use <strong>trusted publishing</strong> (OIDC). There is no token to store or rotate, and npm adds a provenance attestation to each version when the repository and the package are both public:</p>
