@@ -140,12 +140,13 @@
 </tr>
 <tr>
 <td><code>opx lint --fix</code></td>
-<td><code>--write</code>: formats the files, lists what changed, then runs the other linters</td>
+<td><code>--write</code>: formats the files, lists what changed, runs the other linters, then formats once more, since their fixes can leave code unformatted</td>
 </tr>
 </tbody>
 </table>
 <p>A file Prettier can't parse is reported and fails the run, in either mode.</p>
-<p>Prettier skips files in your <code>.gitignore</code> and <code>.prettierignore</code>. opx also skips <code>node_modules</code>, <code>.yarn</code>, <code>.pnp.*</code>, <code>.opx</code>, <code>bin</code>, and <code>dist</code>.</p>
+<p>A folder you pass, such as <code>opx lint src</code>, formats only the file types above, not everything Prettier knows. Options meant for the other linters, such as <code>--max-warnings 0</code>, are ignored.</p>
+<p>Prettier skips files in your <code>.gitignore</code> and <code>.prettierignore</code>. opx also skips <code>node_modules</code>, <code>.yarn</code>, <code>.pnp.*</code>, <code>.opx</code>, <code>bin</code>, <code>dist</code>, <code>coverage</code>, <code>package-lock.json</code>, and <code>npm-shrinkwrap.json</code>.</p>
 <h2 id="defaults" tabindex="-1"><a class="header-anchor" href="#defaults">Defaults</a></h2>
 <table>
 <thead>
@@ -187,7 +188,7 @@
 	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
 	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"format"</span><span class="token operator">:</span> <span class="token string">"./prettier.config.js"</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
-<p>Without it, opx uses its bundled config and ignores any Prettier config in the project, so <code>opx lint</code> gives the same result everywhere. Set the path when you want your own rules, and so your editor and <code>opx lint</code> agree.</p>
+<p>Without it, opx uses its bundled config and ignores any Prettier config in the project, so <code>opx lint</code> gives the same result everywhere. Set the path when you want your own rules, and so your editor and <code>opx lint</code> agree. <a href="../../cli/init/#cleanup"><code>opx init --cleanup</code></a> lists any <code>.prettierrc*</code>, <code>prettier.config.*</code>, or <code>package.json</code> <code>prettier</code> key that opx is not using.</p>
 <h2 id="export" tabindex="-1"><a class="header-anchor" href="#export">Export</a></h2>
 <p>The default config is exported at <code>@allons-y/opx-format/prettier</code>. Spread it into your own <code>prettier.config.js</code>:</p>
 <pre class="language-js"><code class="language-js"><span class="token keyword">import</span> base <span class="token keyword">from</span> <span class="token string">"@allons-y/opx-format/prettier"</span><span class="token punctuation">;</span>

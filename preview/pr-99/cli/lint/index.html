@@ -111,7 +111,7 @@
 </table>
 <h2 id="behavior" tabindex="-1"><a class="header-anchor" href="#behavior">Behavior</a></h2>
 <ul>
-<li>Plugins that format, such as <a href="../../plugins/format/">format</a>, run first, one at a time. The rest then run concurrently. Output is printed as labeled groups, formatters first.</li>
+<li>Plugins that format, such as <a href="../../plugins/format/">format</a>, run first, one at a time. The rest then run concurrently. When fixing, formatters run once more at the end, since a linter's fixes can leave code unformatted. Output is printed as labeled groups, formatters first.</li>
 <li>Every plugin runs even when an earlier one fails, so one run reports everything.</li>
 <li>Paths are forwarded to every plugin. A plugin skips paths it doesn't handle, so <code>opx lint README.md</code> only lints that file with the Markdown plugin.</li>
 <li>Files ignored by your <code>.gitignore</code> are ignored by the linters as well.</li>
