@@ -91,29 +91,10 @@
 	</aside>
 	<main id="main" class="docs-content" data-pagefind-body="">
 		
-		<h1 id="function%3A-installpostcommithook()" tabindex="-1"><a class="header-anchor" href="#function%3A-installpostcommithook()">Function: installPostCommitHook()</a></h1>
-<pre class="language-ts"><code class="language-ts"><span class="token keyword">function</span> <span class="token function">installPostCommitHook</span><span class="token punctuation">(</span>cwd<span class="token punctuation">)</span><span class="token operator">:</span> HookInstallResult<span class="token punctuation">;</span></code></pre>
-<p>Defined in: <a href="https://github.com/allonsy-studio/opx/blob/f3c135f77cd8bdcb5c94ab11d3c3aede239ef753/opx/engine/src/hooks.ts#L59">hooks.ts:59</a></p>
-<p>Install the husky post-commit hook that nudges the user about new file types
-after each commit. Runs in a backgrounded subshell and always exits 0, so it
-never blocks the commit.</p>
-<h2 id="parameters" tabindex="-1"><a class="header-anchor" href="#parameters">Parameters</a></h2>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cwd</code></td>
-<td><code>string</code></td>
-</tr>
-</tbody>
-</table>
-<h2 id="returns" tabindex="-1"><a class="header-anchor" href="#returns">Returns</a></h2>
-<p><a href="/opx/preview/pr-99/api/type-aliases/HookInstallResult/"><code>HookInstallResult</code></a></p>
+		<h1 id="variable%3A-post_commit_line" tabindex="-1"><a class="header-anchor" href="#variable%3A-post_commit_line">Variable: POST_COMMIT_LINE</a></h1>
+<pre class="language-ts"><code class="language-ts"><span class="token keyword">const</span> <span class="token constant">POST_COMMIT_LINE</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span></code></pre>
+<p>Defined in: <a href="https://github.com/allonsy-studio/opx/blob/43e557f571ab3ab1074ae83ca40282f746f88462/opx/engine/src/hooks.ts#L25">hooks.ts:25</a></p>
+<p>The post-commit nudge's line.</p>
 
 	</main>
 </div>
