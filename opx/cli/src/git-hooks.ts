@@ -49,7 +49,8 @@ export function syncHooks(cwd: string, before: Detector[], after: Detector[]): H
 	for (const plan of planHooks(before)) {
 		if (remaining.has(plan.name) || isNudge(plan)) continue;
 		const result = removeHook(cwd, plan.name, plan.line);
-		if (result.removed) reports.push({ file: `.husky/${plan.name}`, status: result.deleted ? "deleted" : "removed" });
+		if (result.removed)
+			reports.push({ file: `.husky/${plan.name}`, status: result.deleted ? "deleted" : "removed" });
 	}
 	return reports;
 }
