@@ -21,6 +21,7 @@ body:
         - "@allons-y/opx-lint-md"
         - "@allons-y/opx-lint-ts"
         - "@allons-y/opx-release"
+        - "@allons-y/opx-test"
         - Not sure
     validations:
       required: true

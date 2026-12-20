@@ -8,6 +8,7 @@ type Over = {
 	fileTypes?: string[];
 	lint?: Record<string, unknown>;
 	release?: boolean;
+	test?: boolean | Record<string, unknown>;
 	deps?: Record<string, string>;
 	pm?: string;
 };
@@ -18,7 +19,7 @@ function ctx(over: Over = {}): DetectorContext {
 		branch: "main",
 		fileTypes: new Set(over.fileTypes ?? [".js", ".md"]),
 		hostPkg: { devDependencies: over.deps ?? {}, packageManager: over.pm },
-		config: { version: 1, lint: over.lint ?? {}, build: {}, release: over.release ?? false, test: false },
+		config: { version: 1, lint: over.lint ?? {}, build: {}, release: over.release ?? false, test: over.test ?? false },
 	} as unknown as DetectorContext;
 }
 
@@ -67,6 +68,19 @@ describe("runScan", () => {
 			write.mockClear();
 			runScan(ctx({ release: false }), flags({ json: true }));
 			expect(JSON.parse(written()).needsPrompt).not.toContain("release");
+		});
+
+		it("lists test as enabled, with settings or a flag, and never as needing a prompt", () => {
+			runScan(ctx({ test: true }), flags({ json: true }));
+			expect(JSON.parse(written()).enabled).toContain("test");
+			write.mockClear();
+			runScan(ctx({ test: { coverage: { lines: 98 } } }), flags({ json: true }));
+			expect(JSON.parse(written()).enabled).toContain("test");
+			write.mockClear();
+			runScan(ctx({ test: false }), flags({ json: true }));
+			const payload = JSON.parse(written());
+			expect(payload.enabled).not.toContain("test");
+			expect(payload.needsPrompt).not.toContain("test");
 		});
 
 		it("treats a plugin set to false as not enabled", () => {
