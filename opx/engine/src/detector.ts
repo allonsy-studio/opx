@@ -43,7 +43,7 @@ export type DynamicTask = "lint" | "build";
 export type DynamicTaskConfig<PluginName extends string = string, PluginConfig = Record<string, unknown>> = {
 	[key in DynamicTask]?: {
 		[key in PluginName]: PluginConfig | boolean | string;
-	};
+	}
 };
 
 /** A task with no plugin choice: config turns it on with `true` or with its settings. */
@@ -65,8 +65,7 @@ export type OpxConfig<PluginName extends string = string, PluginConfig = Record<
 	$schema?: string;
 	/** The config format version. */
 	version: 1;
-} & DynamicTaskConfig<PluginName, PluginConfig> &
-	StaticTaskConfig;
+} & DynamicTaskConfig<PluginName, PluginConfig> & StaticTaskConfig;
 
 /** A "later" answer to a plugin suggestion, remembered for one branch. */
 export type OpxStateDeferral = {
@@ -106,6 +105,8 @@ export type DetectorContext = {
 	branch: string;
 	/** Where to send log messages. */
 	logger: Logger;
+	/** The git hook being run, such as `commit-msg`. Set only by `opx hook <name>`. */
+	hook?: string;
 	/** Whether to report what would change without changing it. */
 	dryRun: boolean;
 	/** Whether the tool should fix problems it can fix. */
@@ -149,11 +150,18 @@ export type CleanupSuggestion = {
 	command?: SuggestionCommand;
 };
 
-/**
- * When a detector runs within its task. `"format"` detectors run first, one at a
- * time, on the same paths; `"check"` detectors run after them, in parallel.
- */
-export type DetectorPhase = "format" | "check";
+/** A git hook a plugin asks opx to install. */
+export type HookDeclaration = {
+	/** The `opx` arguments the hook runs, normally `["hook", "<hook-name>"]`, which runs the plugins that declared it. */
+	args: string[];
+	/**
+	 * Whether a failure stops the git operation. A blocking hook runs in the
+	 * foreground, receives git's arguments, and fails with the plugin's exit
+	 * code. Otherwise it runs in the background and never blocks. When several
+	 * plugins declare one hook, it blocks if any of them does.
+	 */
+	blocking?: boolean;
+};
 
 /** The contract every opx plugin implements: decide when it applies, then run. */
 export type Detector = {
@@ -165,13 +173,6 @@ export type Detector = {
 	displayName: string;
 	/** The task this detector belongs to. */
 	concern: "lint" | "test" | "build" | "release";
-	/**
-	 * When the detector runs within its task. Defaults to `"check"`.
-	 *
-	 * Detectors that rewrite files, such as formatters, use `"format"` so the
-	 * checkers see the formatted result.
-	 */
-	phase?: DetectorPhase;
 	/** File extensions this detector owns, with the leading dot. */
 	fileTypes?: string[];
 	/** Whether the detector applies to this project. */
@@ -188,6 +189,14 @@ export type Detector = {
 	 * @returns The suggestions, or none.
 	 */
 	cleanup?(ctx: DetectorContext): CleanupSuggestion[];
+	/**
+	 * Git hooks to install while the plugin is enabled, by hook name, such as `commit-msg`.
+	 *
+	 * `opx hook <name>` calls `run` on every enabled plugin that declared that hook,
+	 * with git's arguments and `ctx.hook` set. Disabling the plugin removes the
+	 * line opx wrote, unless another enabled plugin declared the same hook.
+	 */
+	hooks?: Record<string, HookDeclaration>;
 	/**
 	 * Run the tool.
 	 *
