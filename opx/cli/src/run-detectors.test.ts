@@ -158,6 +158,48 @@ describe("runDetectorsGrouped", () => {
 			expect(code).toBe(1);
 		});
 
+		describe("when fixing", () => {
+			const fixing = (over: Partial<DetectorContext> = {}): DetectorContext =>
+				({ ...ctx(), fix: true, ...over }) as DetectorContext;
+
+			it("formats once more after the check detectors, because their fixes can leave code unformatted", async () => {
+				const events: string[] = [];
+				await runDetectorsGrouped(fixing(), [tracked(events, "js"), tracked(events, "format", "format")], []);
+				expect(events).toEqual([
+					"start format",
+					"end format",
+					"start js",
+					"end js",
+					"start format",
+					"end format",
+				]);
+			});
+
+			it("shows what both format passes reported, under one heading, and fails if either failed", async () => {
+				let pass = 0;
+				const format = detector({
+					shortName: "format",
+					phase: "format",
+					run: async (c) => {
+						c.write(`pass ${++pass}`);
+						return pass === 2 ? 1 : 0;
+					},
+				});
+				expect(await runDetectorsGrouped(fixing(), [format], [])).toBe(1);
+				const out = spy.mock.calls.map((c: unknown[]) => String(c[0])).join("");
+				expect(out).toContain("pass 1\npass 2");
+				expect(out.match(/▸ format/g)).toHaveLength(1);
+			});
+
+			it("formats only once when only checking, or on a dry run", async () => {
+				for (const context of [ctx(), fixing({ dryRun: true })]) {
+					const events: string[] = [];
+					await runDetectorsGrouped(context, [tracked(events, "format", "format")], []);
+					expect(events).toEqual(["start format", "end format"]);
+				}
+			});
+		});
+
 		it("prints format output before check output, whatever the detector order", async () => {
 			const writer = (shortName: string, phase?: "format"): Detector =>
 				detector({

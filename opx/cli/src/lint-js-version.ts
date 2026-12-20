@@ -7,7 +7,7 @@ import type { PackageJson } from "@allons-y/opx";
 export const LINT_JS = "@allons-y/opx-lint-js";
 
 /** The first `lint-js` range that leaves `.ts` files to `lint-ts`. */
-export const LINT_JS_TS_FREE = "^1.0.0-beta.1";
+export const LINT_JS_TS_FREE = ">=1.0.0-beta.1";
 
 /** The install spec that moves `lint-js` onto a JavaScript-only release. */
 export const LINT_JS_UPGRADE = `${LINT_JS}@${LINT_JS_TS_FREE}`;

@@ -61,7 +61,7 @@ Write report output through `ctx.write()` rather than `process.stdout`, so opx c
 
 A detector that rewrites files, such as a formatter, sets `phase: "format"`. A command runs every `format` detector first, one at a time, on the same paths. Detectors without a phase, or with `phase: "check"`, run after them, concurrently. They then see the formatted files, so a linter doesn't report layout a formatter is about to change.
 
-A `format` detector writes when `ctx.fix` is set (`opx lint --fix`) and only checks otherwise, returning a non-zero exit code when a file needs formatting. Every detector runs even when an earlier one fails.
+A `format` detector writes when `ctx.fix` is set (`opx lint --fix`) and only checks otherwise, returning a non-zero exit code when a file needs formatting. Every detector runs even when an earlier one fails. When fixing, the `format` detectors run once more after the others, because a checker's fixes can leave code unformatted.
 
 ## Suggesting cleanup
 

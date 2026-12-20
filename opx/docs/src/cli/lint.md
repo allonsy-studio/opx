@@ -24,7 +24,7 @@ opx lint [--fix] [paths...]
 
 ## Behavior
 
-- Plugins that format, such as [format](../../plugins/format/), run first, one at a time. The rest then run concurrently. Output is printed as labeled groups, formatters first.
+- Plugins that format, such as [format](../../plugins/format/), run first, one at a time. The rest then run concurrently. When fixing, formatters run once more at the end, since a linter's fixes can leave code unformatted. Output is printed as labeled groups, formatters first.
 - Every plugin runs even when an earlier one fails, so one run reports everything.
 - Paths are forwarded to every plugin. A plugin skips paths it doesn't handle, so `opx lint README.md` only lints that file with the Markdown plugin.
 - Files ignored by your `.gitignore` are ignored by the linters as well.

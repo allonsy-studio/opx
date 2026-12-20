@@ -34,14 +34,16 @@ It formats the file types of your enabled lint plugins. With none of them enable
 
 Format is a [phase](../../guides/writing-a-detector/#phases) of `opx lint`, not a separate command. It runs before the other lint plugins, on the same paths, so they check the formatted result.
 
-| Command          | Prettier                                                                      |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `opx lint`       | `--check`: lists the files that need formatting and exits `1`                 |
-| `opx lint --fix` | `--write`: formats the files, lists what changed, then runs the other linters |
+| Command          | Prettier                                                                                                                                       |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opx lint`       | `--check`: lists the files that need formatting and exits `1`                                                                                  |
+| `opx lint --fix` | `--write`: formats the files, lists what changed, runs the other linters, then formats once more, since their fixes can leave code unformatted |
 
 A file Prettier can't parse is reported and fails the run, in either mode.
 
-Prettier skips files in your `.gitignore` and `.prettierignore`. opx also skips `node_modules`, `.yarn`, `.pnp.*`, `.opx`, `bin`, and `dist`.
+A folder you pass, such as `opx lint src`, formats only the file types above, not everything Prettier knows. Options meant for the other linters, such as `--max-warnings 0`, are ignored.
+
+Prettier skips files in your `.gitignore` and `.prettierignore`. opx also skips `node_modules`, `.yarn`, `.pnp.*`, `.opx`, `bin`, `dist`, `coverage`, `package-lock.json`, and `npm-shrinkwrap.json`.
 
 ## Defaults
 
@@ -65,7 +67,7 @@ Point `lint.format` at your own Prettier config. The path resolves from the repo
 }
 ```
 
-Without it, opx uses its bundled config and ignores any Prettier config in the project, so `opx lint` gives the same result everywhere. Set the path when you want your own rules, and so your editor and `opx lint` agree.
+Without it, opx uses its bundled config and ignores any Prettier config in the project, so `opx lint` gives the same result everywhere. Set the path when you want your own rules, and so your editor and `opx lint` agree. [`opx init --cleanup`](../../cli/init/#cleanup) lists any `.prettierrc*`, `prettier.config.*`, or `package.json` `prettier` key that opx is not using.
 
 ## Export
 

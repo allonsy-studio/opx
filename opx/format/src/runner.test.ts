@@ -1,9 +1,20 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { jest } from "@jest/globals";
 import type { DetectorContext, OpxConfig } from "@allons-y/opx";
+import { useScratch } from "shared/testing.js";
 
-import { configFile, formatExtensions, runFormat, type FormatDeps, type PrettierResult } from "./runner.js";
+import {
+	configFile,
+	formatExtensions,
+	formatPaths,
+	runFormat,
+	type FormatDeps,
+	type PrettierResult,
+} from "./runner.js";
+
+const scratch = useScratch();
 
 /** A context with the pieces the runner reads. */
 function makeCtx(
@@ -87,13 +98,31 @@ describe("runFormat arguments", () => {
 		);
 	});
 
-	it("forwards the paths it owns and drops the rest", async () => {
+	it("forwards the files it owns and drops the rest", async () => {
 		const { ctx } = makeCtx();
 		const { deps, prettier } = makeDeps();
-		await runFormat(ctx, ["src/a.ts", "styles.css", "docs"], deps);
+		await runFormat(ctx, ["src/a.ts", "styles.css"], deps);
 		const args = prettier.mock.calls[0]![0];
-		expect(args).toEqual(expect.arrayContaining(["src/a.ts", "docs"]));
+		expect(args).toContain("src/a.ts");
 		expect(args).not.toContain("styles.css");
+	});
+
+	it("formats the default files when the arguments are only options and their values", async () => {
+		const { ctx } = makeCtx();
+		const { deps, prettier } = makeDeps();
+		await runFormat(ctx, ["--max-warnings", "0", "--quiet"], deps);
+		const args = prettier.mock.calls[0]![0];
+		expect(args).toEqual(expect.arrayContaining([expect.stringMatching(/^\*\*\/\*\./)]));
+		for (const arg of ["--max-warnings", "--quiet", "0"]) expect(args).not.toContain(arg);
+	});
+
+	it("drops options but keeps the paths beside them", async () => {
+		const { ctx } = makeCtx();
+		const { deps, prettier } = makeDeps();
+		await runFormat(ctx, ["--quiet", "src/a.ts"], deps);
+		const args = prettier.mock.calls[0]![0];
+		expect(args).toContain("src/a.ts");
+		expect(args).not.toContain("--quiet");
 	});
 
 	it("does nothing when no forwarded path is one it formats", async () => {
@@ -101,6 +130,46 @@ describe("runFormat arguments", () => {
 		const { deps, prettier } = makeDeps();
 		expect(await runFormat(ctx, ["styles.css"], deps)).toBe(0);
 		expect(prettier).not.toHaveBeenCalled();
+	});
+});
+
+describe("formatPaths", () => {
+	const exts = new Set([".js", ".ts"]);
+
+	it("expands a folder to the extensions opx formats, so Prettier doesn't take every file type in it", () => {
+		const cwd = scratch.dir("opx-format-paths-");
+		mkdirSync(join(cwd, "src"));
+		expect(formatPaths(["src", "src/"], cwd, exts)).toEqual(["src/**/*.{js,ts}", "src/**/*.{js,ts}"]);
+		expect(formatPaths(["."], cwd, exts)).toEqual(["./**/*.{js,ts}"]);
+	});
+
+	it("doesn't brace a single extension, which a glob would match literally", () => {
+		const cwd = scratch.dir("opx-format-paths-");
+		mkdirSync(join(cwd, "docs"));
+		expect(formatPaths(["docs"], cwd, new Set([".md"]))).toEqual(["docs/**/*.md"]);
+	});
+
+	it("keeps files and globs it formats, and drops files of other types", () => {
+		const cwd = scratch.dir("opx-format-paths-");
+		writeFileSync(join(cwd, "a.ts"), "");
+		writeFileSync(join(cwd, "b.css"), "");
+		expect(formatPaths(["a.ts", "b.css", "lib/**/*.{ts,css}", "gone.js"], cwd, exts)).toEqual([
+			"a.ts",
+			"lib/**/*.{ts,css}",
+			"gone.js",
+		]);
+	});
+
+	it("says there are no paths when every argument is an option or a bare word", () => {
+		const cwd = scratch.dir("opx-format-paths-");
+		expect(formatPaths([], cwd, exts)).toBeNull();
+		expect(formatPaths(["--max-warnings", "0"], cwd, exts)).toBeNull();
+	});
+
+	it("says there is nothing to format when the only paths are other file types", () => {
+		const cwd = scratch.dir("opx-format-paths-");
+		writeFileSync(join(cwd, "b.css"), "");
+		expect(formatPaths(["b.css"], cwd, exts)).toEqual([]);
 	});
 });
 

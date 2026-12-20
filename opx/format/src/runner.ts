@@ -1,6 +1,7 @@
 import { execFile } from "node:child_process";
+import { statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, extname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import type { DetectorContext } from "@allons-y/opx";
@@ -11,14 +12,17 @@ import { EXTENSIONS_BY_PLUGIN, FORMAT_EXTENSIONS } from "./extensions.js";
 /** The package root, where the bundled `prettier.config.js` lives. */
 const PACKAGE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** Patterns excluded from every run, matching what the ESLint plugins ignore. */
-const BUILT_IN_IGNORES = [
+/** Patterns excluded from every run: the folders and files the ESLint plugins ignore. */
+export const BUILT_IN_IGNORES = [
 	"!**/node_modules/**",
 	"!**/.yarn/**",
 	"!**/.pnp.*",
 	"!**/.opx/**",
 	"!**/bin/**",
 	"!**/dist/**",
+	"!**/coverage/**",
+	"!**/package-lock.json",
+	"!**/npm-shrinkwrap.json",
 ];
 
 /** What a Prettier process returned. */
@@ -107,6 +111,55 @@ function files(count: number): string {
 	return `${count} file${count === 1 ? "" : "s"}`;
 }
 
+/** Whether a path argument holds a glob. */
+const GLOB = /[*?{}[\]]/;
+
+/**
+ * Get a glob for the extensions to format.
+ *
+ * @param extensions - The extensions, with the leading dot.
+ * @param base - The folder to search, or `**` for everywhere.
+ * @returns A glob such as `src/**\/*.{js,ts}`.
+ */
+function extensionGlob(extensions: ReadonlySet<string>, base = "**"): string {
+	const names = [...extensions].map((ext) => ext.slice(1));
+	return `${base}/*.${names.length === 1 ? names[0] : `{${names.join(",")}}`}`;
+}
+
+/**
+ * Turn the paths forwarded from the command line into what Prettier should format.
+ *
+ * Options and words that name nothing, such as the `0` in `--max-warnings 0`, are
+ * dropped. A folder becomes a glob of the extensions opx formats, so Prettier
+ * doesn't expand it to every file type it knows. A file stays only when opx
+ * formats its extension.
+ *
+ * @param args - The forwarded arguments.
+ * @param cwd - The repository root.
+ * @param extensions - The extensions to format, with the leading dot.
+ * @returns `null` when no argument names a path, so the defaults apply; otherwise the paths, which may be none.
+ */
+export function formatPaths(args: string[], cwd: string, extensions: ReadonlySet<string>): string[] | null {
+	let named = false;
+	const paths: string[] = [];
+	for (const arg of args) {
+		if (arg.startsWith("-")) continue;
+		let folder = false;
+		let exists = false;
+		try {
+			folder = statSync(resolve(cwd, arg)).isDirectory();
+			exists = true;
+		} catch {
+			// Not on disk: a glob or a path to be created, or not a path at all.
+		}
+		if (!exists && !GLOB.test(arg) && extname(arg) === "" && !arg.includes("/")) continue;
+		named = true;
+		if (folder) paths.push(extensionGlob(extensions, `${arg.replace(/\/+$/, "") || "."}/**`));
+		else if (filterPathsByExtension([arg], extensions).length > 0) paths.push(arg);
+	}
+	return named ? paths : null;
+}
+
 /**
  * Format with Prettier.
  *
@@ -114,17 +167,17 @@ function files(count: number): string {
  * Prettier reads `.gitignore` and `.prettierignore`.
  *
  * @param ctx - The detector context.
- * @param args - Paths forwarded from the command line; any whose extension opx doesn't format are dropped.
+ * @param args - Paths forwarded from the command line; see {@link formatPaths} for what is kept.
  * @param deps - Runs Prettier; defaults to the bundled one.
  * @returns `1` when a file needs formatting (check) or can't be parsed, otherwise `0`.
  */
 export async function runFormat(ctx: DetectorContext, args: string[], deps: FormatDeps = defaultDeps): Promise<number> {
 	const extensions = formatExtensions(ctx);
-	const requested = args.length > 0 ? filterPathsByExtension(args, extensions) : null;
+	const requested = formatPaths(args, ctx.cwd, extensions);
 	if (requested && requested.length === 0) return 0;
 
 	const write = ctx.fix && !ctx.dryRun;
-	const defaults = [`**/*.{${[...extensions].map((ext) => ext.slice(1)).join(",")}}`];
+	const defaults = [extensionGlob(extensions)];
 	const prettierArgs = [
 		// Writing lists the files it changed; checking stays quiet except for the ones that differ.
 		...(write ? ["--write", "--list-different"] : ["--check", "--log-level", "warn"]),

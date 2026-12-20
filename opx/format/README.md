@@ -43,7 +43,11 @@ opx lint --fix  # prettier --write: formats them, then runs the other linters
 opx lint docs   # only the given paths
 ```
 
-Files ignored by your `.gitignore` or `.prettierignore` are skipped, and so are `node_modules`, `.yarn`, `.pnp.*`, `.opx`, `bin`, and `dist`.
+With `--fix`, the format plugin runs once more after the other plugins, because their fixes can leave code unformatted.
+
+A folder you pass, such as `opx lint src`, formats only the file types above, not everything Prettier knows. Options meant for the other linters, such as `--max-warnings 0`, are ignored.
+
+Files ignored by your `.gitignore` or `.prettierignore` are skipped, and so are `node_modules`, `.yarn`, `.pnp.*`, `.opx`, `bin`, `dist`, `coverage`, `package-lock.json`, and `npm-shrinkwrap.json`.
 
 ## Defaults
 
@@ -69,7 +73,7 @@ Point `lint.format` in `.opx/config.json` at your own Prettier config. The path 
 }
 ```
 
-Without it, opx uses its bundled config and ignores any Prettier config in the project, so `opx lint` gives the same result everywhere. Set the path when you want your own rules, and so your editor and `opx lint` agree.
+Without it, opx uses its bundled config and ignores any Prettier config in the project, so `opx lint` gives the same result everywhere. Set the path when you want your own rules, and so your editor and `opx lint` agree. `opx init --cleanup` lists any `.prettierrc*`, `prettier.config.*`, or `package.json` `prettier` key that opx is not using.
 
 ## Extend the default config
 

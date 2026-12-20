@@ -48,7 +48,7 @@ A plugin is a package whose default export is a `Detector` (`opx/engine/src/dete
 
 - **`id`, `shortName`, `displayName`:** the package id, the name used in config and commands (`js`), and the name people see.
 - **`concern`:** `lint`, `build`, `release`, or `test`. Commands run every enabled plugin for their concern.
-- **`phase`:** optional. `"format"` runs first, one detector at a time, so later detectors check the formatted result; `"check"` (the default) runs after, in parallel. A `format` detector writes when `ctx.fix` is set and only checks otherwise.
+- **`phase`:** optional. `"format"` runs first, one detector at a time, so later detectors check the formatted result; `"check"` (the default) runs after, in parallel. A `format` detector writes when `ctx.fix` is set and only checks otherwise, and runs once more after the `check` detectors when fixing.
 - **`detect(ctx)`:** whether the plugin applies, usually from `ctx.fileTypes`. Keep it fast and side-effect free.
 - **`describe(ctx)`:** a summary and `bundledDeps`, the third-party packages the plugin ships.
 - **`cleanup(ctx)`:** optional advice on what the project can drop once the plugin is on, such as a leftover `.eslintrc`. opx only ever deletes a suggested file that is empty and unchanged in git.

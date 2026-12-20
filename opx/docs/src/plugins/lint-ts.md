@@ -32,7 +32,7 @@ yarn add --dev @allons-y/opx-lint-ts
 1. Install lint-ts & a JavaScript-only lint-js in one step:
 
     ```sh
-    yarn add --dev @allons-y/opx-lint-ts "@allons-y/opx-lint-js@^1.0.0-beta.1"
+    yarn add --dev @allons-y/opx-lint-ts "@allons-y/opx-lint-js@>=1.0.0-beta.1"
     ```
 
 2. Run `opx enable ts`. When your other lint plugins all point at your own `eslint.config.js`, `ts` points there too.

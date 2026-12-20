@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { DetectorContext } from "@allons-y/opx";
 import { useScratch } from "shared/testing.js";
 
-import { runFormat } from "./runner.js";
+import { BUILT_IN_IGNORES, runFormat } from "./runner.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as {
@@ -74,5 +74,18 @@ describe("the shipped Prettier config", () => {
 		expect(await runFormat(ctx, [])).toBe(0);
 		expect(out.join("")).toContain("bad.ts");
 		expect(await runFormat(ctxIn(cwd).ctx, [])).toBe(0);
+	});
+});
+
+describe("the built-in ignores", () => {
+	it.each(["lint-js", "lint-json"])("cover everything %s ignores, so format skips the same files", async (name) => {
+		const config = (await import(join(ROOT, "..", name, "eslint.config.js"))) as {
+			default: Array<{ ignores?: string[]; files?: string[] }>;
+		};
+		const ignored = config.default
+			.filter((block) => block.ignores && !block.files)
+			.flatMap((block) => block.ignores!);
+		expect(ignored.length).toBeGreaterThan(0);
+		for (const pattern of ignored) expect(BUILT_IN_IGNORES).toContain(`!${pattern}`);
 	});
 });

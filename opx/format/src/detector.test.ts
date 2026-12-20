@@ -31,6 +31,13 @@ describe("opx-format detector", () => {
 		expect(detector.describe({} as DetectorContext).bundledDeps).toEqual(["prettier"]);
 	});
 
+	it("suggests dropping the Prettier it bundles", () => {
+		const suggestions = detector.cleanup!({ cwd: "/repo", config: { version: 1 } } as unknown as DetectorContext);
+		expect(suggestions.filter((s) => s.kind === "dependency").map((s) => s.target)).toEqual(
+			detector.describe({} as DetectorContext).bundledDeps,
+		);
+	});
+
 	it("passes run() to the runner", async () => {
 		runFormat.mockResolvedValueOnce(1);
 		const c = ctx(new Set());

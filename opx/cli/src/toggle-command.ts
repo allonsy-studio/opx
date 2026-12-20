@@ -13,7 +13,7 @@ import { load } from "./built-in.js";
 import { describeHook, syncHooks } from "./git-hooks.js";
 import { eslintConfigHint } from "./eslint-scaffold.js";
 import { LINT_JS_UPGRADE, lintJsLintsTypeScript } from "./lint-js-version.js";
-import { CLI_NAME } from "./plugin-kit.js";
+import { CLI_NAME, quoteSpec } from "./plugin-kit.js";
 import { saveConfig } from "./save-config.js";
 import type { TaskKind } from "./plugin-catalog.js";
 import { resolveTarget, toggle } from "./toggle.js";
@@ -84,7 +84,7 @@ export async function runToggleCommand(
 		const hint = eslintConfigHint(cwd, [key]);
 		if (hint) console.log(`${CLI_NAME}: ${hint}`);
 		if (key === "ts" && lintJsLintsTypeScript(cwd, hostPkg)) {
-			const cmd = installCommand(inspectPackageManager(cwd, hostPkg).name, [LINT_JS_UPGRADE]);
+			const cmd = installCommand(inspectPackageManager(cwd, hostPkg).name, [quoteSpec(LINT_JS_UPGRADE)]);
 			console.log(
 				`${CLI_NAME}: your @allons-y/opx-lint-js is a 0.x release, which also lints TypeScript, so .ts files would be linted twice. Upgrade it:\n  ${cmd}`,
 			);

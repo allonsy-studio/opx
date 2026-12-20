@@ -7,7 +7,8 @@ import { colors } from "./colors.js";
  *
  * `format` detectors run first, one at a time, so they finish rewriting files
  * before any checker reads them. The rest (`check`, the default) then run
- * concurrently. Each detector writes into its own buffer (via a per-run
+ * concurrently. When fixing, the `format` detectors run once more at the end,
+ * because a checker's fixes can leave code unformatted. Each detector writes into its own buffer (via a per-run
  * `ctx.write`) so runs never interleave on stdout; once every run settles, the
  * buffers are flushed in run order behind a colored header. Every detector
  * runs even when an earlier one fails. Returns the first non-zero exit code, or
@@ -39,9 +40,20 @@ export async function runDetectorsGrouped(
 		return { detector, code, output: buffer.trim() };
 	};
 
+	const formatters = detectors.filter((d) => d.phase === "format");
 	const results: Awaited<ReturnType<typeof runOne>>[] = [];
-	for (const detector of detectors.filter((d) => d.phase === "format")) results.push(await runOne(detector));
+	for (const detector of formatters) results.push(await runOne(detector));
 	results.push(...(await Promise.all(detectors.filter((d) => d.phase !== "format").map(runOne))));
+
+	// Fixers in the check phase can leave code unformatted, so a writing run formats once more at the end.
+	if (ctx.fix && !ctx.dryRun) {
+		for (const detector of formatters) {
+			const first = results.find((result) => result.detector === detector)!;
+			const again = await runOne(detector);
+			first.output = [first.output, again.output].filter(Boolean).join("\n");
+			first.code = first.code || again.code;
+		}
+	}
 
 	for (const { detector, code, output } of results) {
 		if (output === "") {

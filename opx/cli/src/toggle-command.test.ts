@@ -142,7 +142,7 @@ describe("runToggleCommand", () => {
 		);
 		await runToggleCommand(dir, "ts", true);
 		expect(said(log)).toContain("linted twice");
-		expect(said(log)).toContain("@allons-y/opx-lint-js@^1.0.0-beta.1");
+		expect(said(log)).toContain(`"@allons-y/opx-lint-js@>=1.0.0-beta.1"`);
 	});
 
 	it("gives the same advice when enabling by package id", async () => {

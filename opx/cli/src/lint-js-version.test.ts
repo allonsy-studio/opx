@@ -48,6 +48,6 @@ describe("lintJsLintsTypeScript", () => {
 	});
 
 	it("upgrades to the first JavaScript-only range", () => {
-		expect(LINT_JS_UPGRADE).toBe("@allons-y/opx-lint-js@^1.0.0-beta.1");
+		expect(LINT_JS_UPGRADE).toBe("@allons-y/opx-lint-js@>=1.0.0-beta.1");
 	});
 });

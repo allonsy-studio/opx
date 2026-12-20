@@ -226,7 +226,7 @@ describe("init", () => {
 			answers({ js: "yes", ts: "yes" });
 			await runInteractive(dir, install);
 			const cmd = String(install.mock.calls.at(-1)?.[0]);
-			expect(cmd).toContain("@allons-y/opx-lint-js@^1.0.0-beta.1");
+			expect(cmd).toContain(`"@allons-y/opx-lint-js@>=1.0.0-beta.1"`);
 			expect(cmd).toContain("@allons-y/opx-lint-ts");
 			expect(cmd).not.toMatch(/opx-lint-js(\s|$)/);
 		});
@@ -240,7 +240,7 @@ describe("init", () => {
 			});
 			answers({ ts: "yes" });
 			await runInteractive(dir, install);
-			expect(String(install.mock.calls.at(-1)?.[0])).toContain("@allons-y/opx-lint-js@^1.0.0-beta.1");
+			expect(String(install.mock.calls.at(-1)?.[0])).toContain(`"@allons-y/opx-lint-js@>=1.0.0-beta.1"`);
 			expect(logInfo.mock.calls.map((c: unknown[]) => String(c[0])).join("\n")).toContain("0.x release");
 		});
 
@@ -393,7 +393,7 @@ describe("init", () => {
 			const dir = make({ "a.js": "x", "b.ts": "x", "package.json": PKG });
 			await runAccept(dir, install, { accept: ["js", "ts"], tag: "beta" });
 			const cmd = String(install.mock.calls[0]?.[0]);
-			expect(cmd).toContain("@allons-y/opx-lint-js@^1.0.0-beta.1");
+			expect(cmd).toContain(`"@allons-y/opx-lint-js@>=1.0.0-beta.1"`);
 			expect(cmd).toContain("@allons-y/opx-lint-ts@beta");
 		});
 
@@ -521,7 +521,7 @@ describe("init", () => {
 			await runAccept(dir, install, { accept: ["ts"] });
 
 			expect(json(dir, ".opx/config.json").lint?.ts).toBe("./eslint.config.js");
-			expect(String(install.mock.calls[0]?.[0])).toContain("@allons-y/opx-lint-js@^1.0.0-beta.1");
+			expect(String(install.mock.calls[0]?.[0])).toContain(`"@allons-y/opx-lint-js@>=1.0.0-beta.1"`);
 			expect(printed()).toContain("Upgrading @allons-y/opx-lint-js too");
 			expect(printed()).toContain('import ts from "@allons-y/opx-lint-ts/eslint.config.js";');
 			expect(read(dir, "eslint.config.js")).toBe(eslint);

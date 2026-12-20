@@ -288,7 +288,7 @@ export async function runInteractive(
 
 	if (installCandidates.length > 0) {
 		const pm = inspectPackageManager(cwd, ctx.hostPkg);
-		const cmd = installCommand(pm.name, withTag(installCandidates, options.tag), pm);
+		const cmd = installCommand(pm.name, withTag(installCandidates, options.tag).map(quoteSpec), pm);
 		if (!pm.certain) {
 			p.log.warn(`Not sure which package manager to use (${pm.reason}). Run the one you use:\n  ${cmd}`);
 		} else {
@@ -541,7 +541,7 @@ export async function runAccept(
 	}
 	const pm = inspectPackageManager(cwd, ctx.hostPkg);
 	if (missing.length > 0 || (accepted.length > 0 && pm.certain && !installsPeers(pm.name))) {
-		const cmd = installCommand(pm.name, withTag(missing, options.tag), pm);
+		const cmd = installCommand(pm.name, withTag(missing, options.tag).map(quoteSpec), pm);
 		if (!pm.certain) {
 			console.log(
 				`  ${colors.yellow("▲")} Not sure which package manager to use ${colors.dim(`(${pm.reason})`)}`,

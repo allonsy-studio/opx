@@ -1,5 +1,6 @@
 import type { Detector, DetectorContext } from "@allons-y/opx";
 
+import { formatCleanup } from "./cleanup.js";
 import { FORMAT_EXTENSIONS } from "./extensions.js";
 import { runFormat } from "./runner.js";
 
@@ -26,6 +27,10 @@ export const opxFormatDetector: Detector = {
 			summary: "Prettier formats every file type opx lints, configured by opx",
 			bundledDeps: BUNDLED_DEPS,
 		};
+	},
+
+	cleanup(ctx: DetectorContext) {
+		return formatCleanup(ctx, "@allons-y/opx-format");
 	},
 
 	async run(ctx: DetectorContext, args: string[]): Promise<number> {
