@@ -142,7 +142,7 @@
 </tr>
 </tbody>
 </table>
-<p>Most of these fix under <code>opx lint --fix</code>. <code>prefer-rest-params</code> and some <code>prefer-spread</code> cases need a manual edit. With <a href="../format/">format</a> enabled, <code>opx lint --fix</code> formats first, so run it again after a fix that rewrites a lot of code.</p>
+<p>Most of these fix under <code>opx lint --fix</code>. <code>prefer-rest-params</code> and some <code>prefer-spread</code> cases need a manual edit. With <a href="../format/">format</a> enabled, <code>opx lint --fix</code> formats again after the fixes, so the result is formatted.</p>
 <p>Left out on purpose: <code>no-console</code>. Build scripts and CLIs write to stdout, so turn it on in your own config where it fits (for example, off for <code>scripts/</code>).</p>
 <h2 id="configure" tabindex="-1"><a class="header-anchor" href="#configure">Configure</a></h2>
 <p>Use your own flat config instead of the bundled one:</p>
