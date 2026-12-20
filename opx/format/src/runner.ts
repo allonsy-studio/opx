@@ -131,7 +131,8 @@ function extensionGlob(extensions: ReadonlySet<string>, base = "**"): string {
  *
  * Options and words that name nothing, such as the `0` in `--max-warnings 0`, are
  * dropped. A folder becomes a glob of the extensions opx formats, so Prettier
- * doesn't expand it to every file type it knows. A file stays only when opx
+ * doesn't expand it to every file type it knows. The glob uses forward slashes,
+ * because Prettier reads a backslash in a pattern as an escape. A file stays only when opx
  * formats its extension.
  *
  * @param args - The forwarded arguments.
@@ -154,7 +155,7 @@ export function formatPaths(args: string[], cwd: string, extensions: ReadonlySet
 		}
 		if (!exists && !GLOB.test(arg) && extname(arg) === "" && !arg.includes("/")) continue;
 		named = true;
-		if (folder) paths.push(extensionGlob(extensions, `${arg.replace(/\/+$/, "") || "."}/**`));
+		if (folder) paths.push(extensionGlob(extensions, `${arg.replaceAll("\\", "/").replace(/\/+$/, "") || "."}/**`));
 		else if (filterPathsByExtension([arg], extensions).length > 0) paths.push(arg);
 	}
 	return named ? paths : null;

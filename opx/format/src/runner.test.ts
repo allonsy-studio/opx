@@ -143,6 +143,13 @@ describe("formatPaths", () => {
 		expect(formatPaths(["."], cwd, exts)).toEqual(["./**/*.{js,ts}"]);
 	});
 
+	it("writes a folder's glob with forward slashes, since Prettier reads a backslash in a pattern as an escape", () => {
+		const cwd = scratch.dir("opx-format-paths-");
+		// On Windows this is `src\\app`; on other systems a folder can have a backslash in its name.
+		mkdirSync(join(cwd, "src\\app"));
+		expect(formatPaths(["src\\app"], cwd, exts)).toEqual(["src/app/**/*.{js,ts}"]);
+	});
+
 	it("doesn't brace a single extension, which a glob would match literally", () => {
 		const cwd = scratch.dir("opx-format-paths-");
 		mkdirSync(join(cwd, "docs"));

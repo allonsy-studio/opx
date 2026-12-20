@@ -35,7 +35,7 @@ On top of `@eslint/js` recommended, the bundled config sets these to `error` for
 | `prefer-spread`, `prefer-rest-params`, `prefer-object-spread` | Spread and rest over `.apply()`, `arguments` and `Object.assign({}, …)`. |
 | `no-unused-vars` with `ignoreRestSiblings`                    | Lets `const { omit, ...rest } = obj` drop a key without a warning.       |
 
-Most of these fix under `opx lint --fix`. `prefer-rest-params` and some `prefer-spread` cases need a manual edit. With [format](../format/) enabled, `opx lint --fix` formats first, so run it again after a fix that rewrites a lot of code.
+Most of these fix under `opx lint --fix`. `prefer-rest-params` and some `prefer-spread` cases need a manual edit. With [format](../format/) enabled, `opx lint --fix` formats again after the fixes, so the result is formatted.
 
 Left out on purpose: `no-console`. Build scripts and CLIs write to stdout, so turn it on in your own config where it fits (for example, off for `scripts/`).
 
