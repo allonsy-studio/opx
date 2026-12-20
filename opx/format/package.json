@@ -49,7 +49,7 @@
   },
   "types": "./bin/index.d.ts",
   "dependencies": {
-    "@allons-y/opx": "^0.1.0",
+    "@allons-y/opx": "^0.2.0",
     "prettier": "3.10.1"
   },
   "keywords": [

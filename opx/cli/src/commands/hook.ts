@@ -15,15 +15,13 @@ import { colors } from "../colors.js";
 export default function register(program: Command): void {
 	const hook = program.command("hook").description("Internal — invoked by git hooks");
 
-	hook
-		.command("post-commit")
+	hook.command("post-commit")
 		.description("Detect new file types in the latest commit and nudge the user")
 		.action(() => {
 			runPostCommit();
 		});
 
-	hook
-		.command("run <name> [args...]", { isDefault: true, hidden: true })
+	hook.command("run <name> [args...]", { isDefault: true, hidden: true })
 		.description("Run the enabled plugins that declared a git hook, with git's arguments")
 		.allowUnknownOption(true)
 		.action(async (name: string, args: string[]) => {
@@ -31,7 +29,9 @@ export default function register(program: Command): void {
 			try {
 				ctx = buildContext({ cwd: process.cwd(), hook: name });
 			} catch (error) {
-				process.stderr.write(`${colors.yellow("▲")} Skipped the ${name} hook ${colors.dim(error instanceof Error ? error.message : String(error))}\n`);
+				process.stderr.write(
+					`${colors.yellow("▲")} Skipped the ${name} hook ${colors.dim(error instanceof Error ? error.message : String(error))}\n`,
+				);
 				return;
 			}
 			process.exitCode = await runHook(ctx, name, args);
@@ -51,7 +51,12 @@ export default function register(program: Command): void {
  * @param load - Loads the enabled plugins' detectors; injectable for tests.
  * @returns The first failing plugin's exit code, or `0`.
  */
-export async function runHook(ctx: DetectorContext, name: string, args: string[], load: typeof builtIns.load = builtIns.load): Promise<number> {
+export async function runHook(
+	ctx: DetectorContext,
+	name: string,
+	args: string[],
+	load: typeof builtIns.load = builtIns.load,
+): Promise<number> {
 	const detectors = (await load(ctx)).filter((detector) => detector.hooks?.[name] !== undefined);
 	let exitCode = 0;
 	for (const detector of detectors) {
@@ -59,7 +64,9 @@ export async function runHook(ctx: DetectorContext, name: string, args: string[]
 			const code = (await detector.run?.(ctx, args)) ?? 0;
 			if (code !== 0 && exitCode === 0) exitCode = code;
 		} catch (error) {
-			process.stderr.write(`${colors.red("✖")} ${detector.shortName} failed ${colors.dim(error instanceof Error ? error.message : String(error))}\n`);
+			process.stderr.write(
+				`${colors.red("✖")} ${detector.shortName} failed ${colors.dim(error instanceof Error ? error.message : String(error))}\n`,
+			);
 			if (exitCode === 0) exitCode = 1;
 		}
 	}
@@ -75,7 +82,10 @@ export async function runHook(ctx: DetectorContext, name: string, args: string[]
  * @param cwd - The repository root.
  * @param today - Today's date as `YYYY-MM-DD`; injectable for tests.
  */
-export function runPostCommit(cwd: string = process.cwd(), today: string = new Date().toISOString().slice(0, 10)): void {
+export function runPostCommit(
+	cwd: string = process.cwd(),
+	today: string = new Date().toISOString().slice(0, 10),
+): void {
 	let config;
 	let state;
 	try {
@@ -98,11 +108,15 @@ export function runPostCommit(cwd: string = process.cwd(), today: string = new D
 	const branch = getCurrentBranch(cwd);
 
 	const suggested = builtIns.suggest(newTypes);
-	const toNudge = suggested.filter((shortName) => !enabledLinters.has(shortName) && !isDeferred(state, shortName, branch, today));
+	const toNudge = suggested.filter(
+		(shortName) => !enabledLinters.has(shortName) && !isDeferred(state, shortName, branch, today),
+	);
 
 	for (const shortName of toNudge as BuiltInShortName[]) {
 		const pkgs = builtIns.PACKAGE_HINTS[shortName];
-		console.log(`opx: new ${shortName} files detected. Run \`opx enable ${shortName}\` to wire up ${pkgs.join(", ")}.`);
+		console.log(
+			`opx: new ${shortName} files detected. Run \`opx enable ${shortName}\` to wire up ${pkgs.join(", ")}.`,
+		);
 	}
 
 	const head = getHeadCommit(cwd);
