@@ -37,6 +37,7 @@ export function runScan(ctx: DetectorContext, opts: ScanOptions, tag?: string): 
 	const enabledLinters = new Set([
 		...enabledNames(ctx.config.lint),
 		...(isTaskEnabled(ctx.config.release) ? ["release"] : []),
+		...(isTaskEnabled(ctx.config.test) ? ["test"] : []),
 	]);
 	// Plugins like release can't be inferred from files, so they never count as missing.
 	const needsPrompt = suggestions.filter(

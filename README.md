@@ -22,8 +22,8 @@
   <a href="https://www.npmjs.com/package/@allons-y/opx">
     <img src="https://img.shields.io/npm/dw/@allons-y/opx.svg" alt="NPM downloads" height="20" />
   </a>
-  <a href="https://github.com/allonsy-studio/opx/actions">
-    <img src="https://img.shields.io/github/check-runs/allonsy-studio/opx/main" alt="Checks" height="20" />
+  <a href="https://github.com/allonsy-studio/opx/actions/workflows/ci.yml">
+    <img src="https://github.com/allonsy-studio/opx/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="20" />
   </a>
   <a href="https://github.com/allonsy-studio/opx/blob/main/LICENSE">
     <img src="https://img.shields.io/github/license/allonsy-studio/opx.svg" alt="License" height="20" />
@@ -53,12 +53,12 @@ Full documentation lives in [`opx/docs`](opx/docs) and is built with `yarn docs:
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`@allons-y/opx-cli`](opx/cli)             | The `opx` binary. Scans the tree, suggests tooling, and drives the detectors. Start here.                                                    |
 | [`@allons-y/opx`](opx/engine)              | The engine — the `Detector` contract, config/state handling, and the plugin loader. Depend on this only to write a detector or build a host. |
-| [`@allons-y/opx-format`](opx/format)       | Formatting with Prettier. Runs before the lint plugins, so they check formatted code.                                                        |
-| [`@allons-y/opx-lint-js`](opx/lint-js)     | Lint detector for JavaScript (ESLint).                                                                                                       |
+| [`@allons-y/opx-lint-js`](opx/lint-js)     | Lint detector for JavaScript (ESLint + `@stylistic`).                                                                                        |
 | [`@allons-y/opx-lint-json`](opx/lint-json) | Lint detector for JSON / JSONC / JSON5.                                                                                                      |
 | [`@allons-y/opx-lint-md`](opx/lint-md)     | Lint detector for Markdown.                                                                                                                  |
-| [`@allons-y/opx-lint-ts`](opx/lint-ts)     | Lint detector for TypeScript (ESLint + `typescript-eslint`).                                                                                 |
+| [`@allons-y/opx-lint-ts`](opx/lint-ts)     | Lint detector for TypeScript (ESLint + `@stylistic` + `typescript-eslint`).                                                                  |
 | [`@allons-y/opx-release`](opx/release)     | Release detector — a lightweight [changesets](https://github.com/changesets/changesets) setup and flow.                                      |
+| [`@allons-y/opx-test`](opx/test)           | Test detector: `node --test`, with c8 coverage and thresholds.                                                                               |
 
 ## Quick start
 
@@ -85,16 +85,17 @@ To set up without prompts, for scripts and AI agents, run
 
 ## Commands
 
-| Command               | What it does                                                                                                                                                                                                                      |
-| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `opx scan`            | Report which detectors would activate for the committed tree.                                                                                                                                                                     |
-| `opx init`            | Interactive setup (or `--yes` / `--accept js,md` to skip the prompts): pick detectors, install packages, wire scripts and hooks, then show what your enabled plugins suggest dropping, deleting only empty files git can restore. |
-| `opx enable <name>`   | Enable a detector by short name (`js`, `json`, `md`, …) or package id.                                                                                                                                                            |
-| `opx disable <name>`  | Disable a detector.                                                                                                                                                                                                               |
-| `opx lint [paths…]`   | Run every enabled lint detector.                                                                                                                                                                                                  |
-| `opx build [paths…]`  | Run every enabled build detector.                                                                                                                                                                                                 |
-| `opx release [args…]` | Drive the release flow; forwards subcommands to changesets.                                                                                                                                                                       |
-| `opx hook`            | Internal — invoked by the post-commit git hook.                                                                                                                                                                                   |
+| Command                         | What it does                                                                                                                                                                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opx scan`                      | Report which detectors would activate for the committed tree.                                                                                                                                                                     |
+| `opx init`                      | Interactive setup (or `--yes` / `--accept js,md` to skip the prompts): pick detectors, install packages, wire scripts and hooks, then show what your enabled plugins suggest dropping, deleting only empty files git can restore. |
+| `opx enable <name>`             | Enable a detector by short name (`js`, `json`, `md`, …) or package id.                                                                                                                                                            |
+| `opx disable <name>`            | Disable a detector.                                                                                                                                                                                                               |
+| `opx lint [paths…]`             | Run every enabled lint detector.                                                                                                                                                                                                  |
+| `opx build [paths…]`            | Run every enabled build detector.                                                                                                                                                                                                 |
+| `opx release [args…]`           | Drive the release flow; forwards subcommands to changesets.                                                                                                                                                                       |
+| `opx test [--coverage] [args…]` | Run `node --test`; `--coverage` runs c8 and checks thresholds.                                                                                                                                                                    |
+| `opx hook`                      | Internal — invoked by the post-commit git hook.                                                                                                                                                                                   |
 
 Run `opx <command> --help` for per-command flags. `opx lint --fix` auto-fixes
 where the underlying tool supports it.
@@ -153,7 +154,7 @@ export default [...js, ...ts, ...json, ...md];
 overwrites an existing one), so editor results match `opx lint`.
 
 Every rule block in these configs is scoped with `files`, so they don't collide
-— the JS and TS rules never touch your `.json` or `.md` files. That same
+— the JS/TS formatting rules never touch your `.json` or `.md` files. That same
 property lets you **mix in third-party configs and plugins**. Flat config is
 just an array evaluated top-to-bottom (last match wins), so append your own:
 
@@ -177,7 +178,7 @@ export default [
 	// …and your own project overrides last (they win).
 	{
 		files: ["**/*.test.ts"],
-		rules: { "no-unused-vars": "off" },
+		rules: { "@stylistic/quotes": "off" },
 	},
 ];
 ```

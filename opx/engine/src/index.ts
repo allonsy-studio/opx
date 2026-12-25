@@ -46,3 +46,5 @@ export { POST_COMMIT_LINE, ensureGitignored, ensureOpxIgnored, hookLine, install
 export type { HookPlan } from "./hook-plan.js";
 export { planHooks } from "./hook-plan.js";
 export { createConsoleLogger } from "./logger.js";
+export type { Paint, Row, Ui, UiOptions } from "./ui.js";
+export { createUi, supportsColor, supportsUnicode, ui, uiFor } from "./ui.js";

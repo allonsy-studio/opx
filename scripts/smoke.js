@@ -90,8 +90,9 @@ import jsonDetector from "@allons-y/opx-lint-json";
 import mdDetector from "@allons-y/opx-lint-md";
 import tsDetector from "@allons-y/opx-lint-ts";
 import releaseDetector from "@allons-y/opx-release";
+import testDetector from "@allons-y/opx-test";
 
-const detectors: Detector[] = [formatDetector, jsDetector, jsonDetector, mdDetector, tsDetector, releaseDetector];
+const detectors: Detector[] = [formatDetector, jsDetector, jsonDetector, mdDetector, tsDetector, releaseDetector, testDetector];
 const info: PackageManagerInfo = inspectPackageManager(".");
 const suggestion: CleanupSuggestion = { kind: "file", target: ".eslintrc", reason: "unused" };
 export const summary = (ctx: DetectorContext): unknown[] => [
@@ -325,7 +326,7 @@ try {
 		);
 	}
 
-	for (const name of ["js", "json", "md", "format", "release"]) {
+	for (const name of ["js", "json", "md", "format", "release", "test"]) {
 		const enabled = opx("enable", name);
 		check(`opx enable ${name}`, enabled.status === 0, enabled.stderr);
 	}
@@ -339,7 +340,7 @@ try {
 			config.lint?.md === true &&
 			config.lint?.format === true,
 	);
-	check("config enables release", config.release === true);
+	check("config enables release and test", config.release === true && config.test === true);
 
 	const failing = opx("lint");
 	check(
@@ -366,6 +367,35 @@ try {
 	);
 	check("opx scan --strict exits 0", opx("scan", "--strict").status === 0);
 
+	mkdirSync(join(app, "test"), { recursive: true });
+	writeFileSync(
+		join(app, "test", "a.test.js"),
+		'import assert from "node:assert";\nimport test from "node:test";\n\nimport { a } from "../src/a.js";\n\ntest("a", () => assert.equal(a, 1));\n',
+	);
+	const tests = opx("test");
+	check(
+		"opx test runs node --test",
+		tests.status === 0 && /Tests passed/.test(tests.stdout),
+		tests.stdout + tests.stderr,
+	);
+	const covered = opx("test", "--coverage");
+	check(
+		"opx test --coverage runs c8 and reports",
+		covered.status === 0 && /Coverage/.test(covered.stdout),
+		covered.stdout + covered.stderr,
+	);
+	writeFileSync(
+		join(app, ".opx", "config.json"),
+		JSON.stringify({ ...config, test: { coverage: { lines: 100, branches: 100 } } }),
+	);
+	check("opx test --coverage passes when thresholds are met", opx("test", "--coverage").status === 0);
+	writeFileSync(
+		join(app, "test", "a.test.js"),
+		'import test from "node:test";\n\ntest("a", () => { throw new Error("boom"); });\n',
+	);
+	check("opx test fails when a test fails", opx("test").status === 1);
+	writeFileSync(join(app, ".opx", "config.json"), JSON.stringify(config));
+
 	// 4. `opx init` in a real terminal: answer every prompt and check what it wrote.
 	const enter = "\r";
 	const session = await drive(join(interactive, "node_modules", ".bin", "opx"), ["init", "--cleanup"], interactive, [
@@ -374,6 +404,7 @@ try {
 		[/Enable json/, enter],
 		[/Enable format/, enter],
 		[/Enable release/, enter],
+		[/Enable test/, enter],
 		[/to package\.json scripts/, enter],
 		[/Delete the \d+ empty file/, enter],
 	]);
@@ -396,7 +427,8 @@ try {
 			written.lint?.md === true &&
 			written.lint?.json === true &&
 			written.lint?.format === true &&
-			written.release === true,
+			written.release === true &&
+			written.test === true,
 		read(".opx/config.json"),
 	);
 	check(

@@ -12,7 +12,7 @@
     "lint": { "$ref": "#/$defs/dynamicTask" },
     "build": { "$ref": "#/$defs/dynamicTask" },
     "release": { "$ref": "#/$defs/staticTask" },
-    "test": { "$ref": "#/$defs/staticTask" }
+    "test": { "$ref": "#/$defs/testTask" }
   },
   "$defs": {
     "pluginSetting": {
@@ -43,6 +43,34 @@
       },
       "additionalProperties": { "$ref": "#/$defs/pluginSetting" }
     },
-    "staticTask": { "$ref": "#/$defs/pluginSetting" }
+    "staticTask": { "$ref": "#/$defs/pluginSetting" },
+    "coveragePercent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "testTask": {
+      "description": "Turns the test plugin on with `true`, or with settings.",
+      "oneOf": [
+        { "type": "boolean" },
+        {
+          "type": "object",
+          "description": "Settings for the test plugin. Having them turns the task on.",
+          "properties": {
+            "coverage": {
+              "type": "object",
+              "description": "The minimum percentage `opx test --coverage` requires. A metric left out is not checked.",
+              "additionalProperties": false,
+              "properties": {
+                "lines": { "$ref": "#/$defs/coveragePercent" },
+                "statements": { "$ref": "#/$defs/coveragePercent" },
+                "functions": { "$ref": "#/$defs/coveragePercent" },
+                "branches": { "$ref": "#/$defs/coveragePercent" }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

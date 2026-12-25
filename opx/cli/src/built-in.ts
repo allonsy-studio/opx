@@ -62,7 +62,7 @@ export async function load(ctx: DetectorContext): Promise<Detector[]> {
 		...entriesFor("lint"),
 		...entriesFor("build"),
 		...(isTaskEnabled(ctx.config.release) ? ["release"] : []),
-		...(ctx.config.test === true ? ["test"] : []),
+		...(isTaskEnabled(ctx.config.test) ? ["test"] : []),
 	];
 	const installed = [
 		...new Set(
@@ -79,7 +79,7 @@ export async function load(ctx: DetectorContext): Promise<Detector[]> {
 }
 
 /** A task whose command runs that task's enabled plugins. */
-export type RunnableTask = "lint" | "build" | "release";
+export type RunnableTask = "lint" | "build" | "release" | "test";
 
 /** The plugins enabled for one task, and why any enabled plugin couldn't be loaded. */
 export type TaskPlugins = {
@@ -96,9 +96,9 @@ export type TaskPlugins = {
  */
 export async function loadTask(ctx: DetectorContext, task: RunnableTask): Promise<TaskPlugins> {
 	const entries =
-		task === "release"
-			? isTaskEnabled(ctx.config.release)
-				? ["release"]
+		task === "release" || task === "test"
+			? isTaskEnabled(ctx.config[task])
+				? [task]
 				: []
 			: enabledNames(ctx.config[task]).map((name) => loaderEntry(task, name));
 	const failures: string[] = [];
