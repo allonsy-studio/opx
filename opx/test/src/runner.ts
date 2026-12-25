@@ -81,7 +81,14 @@ export async function runTest(ctx: DetectorContext, args: string[], deps: TestDe
 	let commandArgs = nodeArgs;
 	try {
 		if (coverage) {
-			commandArgs = [deps.resolveC8(ctx.cwd), "--reporter=json-summary", "--reports-dir", reportDir, process.execPath, ...nodeArgs];
+			commandArgs = [
+				deps.resolveC8(ctx.cwd),
+				"--reporter=json-summary",
+				"--reports-dir",
+				reportDir,
+				process.execPath,
+				...nodeArgs,
+			];
 		}
 		ui.step("Running tests", `node ${nodeArgs.join(" ")}`);
 		const code = await deps.exec(command, commandArgs, ctx.cwd, ctx.write);
@@ -117,7 +124,9 @@ export async function runTest(ctx: DetectorContext, args: string[], deps: TestDe
 	ui.gap();
 	if (unmeasured.length > 0) {
 		ui.fail("Nothing was measured", unmeasured.join(", "));
-		ui.hint("c8 saw no source files. Check `include` and `exclude` in .c8rc.json, and that the tests load your code in this process.");
+		ui.hint(
+			"c8 saw no source files. Check `include` and `exclude` in .c8rc.json, and that the tests load your code in this process.",
+		);
 	}
 	if (below.length > 0) {
 		ui.fail("Coverage is below the threshold", below.join(", "));
@@ -126,7 +135,9 @@ export async function runTest(ctx: DetectorContext, args: string[], deps: TestDe
 	if (unmeasured.length > 0 || below.length > 0) return 1;
 	if (Object.keys(thresholds).length === 0) {
 		ui.ok("Coverage reported");
-		ui.hint('To fail below a minimum, set `"test": { "coverage": { "lines": 98, "branches": 94 } }` in .opx/config.json.');
+		ui.hint(
+			'To fail below a minimum, set `"test": { "coverage": { "lines": 98, "branches": 94 } }` in .opx/config.json.',
+		);
 	} else {
 		ui.ok("Coverage meets the thresholds");
 	}

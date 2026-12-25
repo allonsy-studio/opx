@@ -16,7 +16,12 @@ import { runTaskSerially } from "../run-task.js";
  * @returns The first non-zero detector exit code, `1` if an enabled plugin couldn't be loaded, or `0` if all pass.
  */
 export function runReleaseCommand(ctx: DetectorContext, args: string[]): Promise<number> {
-	return runTaskSerially(ctx, "release", args, `${CLI_NAME}: no releaser is detected. Run \`${CLI_NAME} init\` to set one up.`);
+	return runTaskSerially(
+		ctx,
+		"release",
+		args,
+		`${CLI_NAME}: no releaser is detected. Run \`${CLI_NAME} init\` to set one up.`,
+	);
 }
 
 export default function register(program: Command): void {

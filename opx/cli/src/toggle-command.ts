@@ -1,11 +1,19 @@
-import { inspectPackageManager, installCommand, loadPlugins, readConfig, type Detector, type Logger, type PackageJson } from "@allons-y/opx";
+import {
+	inspectPackageManager,
+	installCommand,
+	loadPlugins,
+	readConfig,
+	type Detector,
+	type Logger,
+	type PackageJson,
+} from "@allons-y/opx";
 
 import { buildContext, readHostPackage } from "./context.js";
 import { load } from "./built-in.js";
 import { describeHook, syncHooks } from "./git-hooks.js";
 import { eslintConfigHint } from "./eslint-scaffold.js";
 import { LINT_JS_UPGRADE, lintJsLintsTypeScript } from "./lint-js-version.js";
-import { CLI_NAME } from "./plugin-kit.js";
+import { CLI_NAME, quoteSpec } from "./plugin-kit.js";
 import { saveConfig } from "./save-config.js";
 import type { TaskKind } from "./plugin-catalog.js";
 import { resolveTarget, toggle } from "./toggle.js";
@@ -48,11 +56,19 @@ export const readEnabled: EnabledReader = (cwd) => load(buildContext({ cwd, logg
  * @param enabled - Reads the enabled plugins' detectors; injectable for tests.
  * @returns `0` on success (including no-ops), `1` for an invalid request.
  */
-export async function runToggleCommand(cwd: string, name: string, enable: boolean, tasks?: TaskKind[], concernsOf: ConcernReader = readConcerns, enabled: EnabledReader = readEnabled): Promise<number> {
+export async function runToggleCommand(
+	cwd: string,
+	name: string,
+	enable: boolean,
+	tasks?: TaskKind[],
+	concernsOf: ConcernReader = readConcerns,
+	enabled: EnabledReader = readEnabled,
+): Promise<number> {
 	const config = readConfig(cwd);
 	const hostPkg = readHostPackage(cwd);
 	const target = resolveTarget(name, hostPkg);
-	const concerns = enable && target.kind === "package" && !tasks?.length ? await concernsOf(target.name, cwd, hostPkg) : undefined;
+	const concerns =
+		enable && target.kind === "package" && !tasks?.length ? await concernsOf(target.name, cwd, hostPkg) : undefined;
 	const result = toggle(config, name, enable, hostPkg, tasks, concerns);
 	if ("error" in result) {
 		console.error(`${CLI_NAME}: ${result.error}`);
@@ -68,8 +84,10 @@ export async function runToggleCommand(cwd: string, name: string, enable: boolea
 		const hint = eslintConfigHint(cwd, [key]);
 		if (hint) console.log(`${CLI_NAME}: ${hint}`);
 		if (key === "ts" && lintJsLintsTypeScript(cwd, hostPkg)) {
-			const cmd = installCommand(inspectPackageManager(cwd, hostPkg).name, [LINT_JS_UPGRADE]);
-			console.log(`${CLI_NAME}: your @allons-y/opx-lint-js is a 0.x release, which also lints TypeScript, so .ts files would be linted twice. Upgrade it:\n  ${cmd}`);
+			const cmd = installCommand(inspectPackageManager(cwd, hostPkg).name, [quoteSpec(LINT_JS_UPGRADE)]);
+			console.log(
+				`${CLI_NAME}: your @allons-y/opx-lint-js is a 0.x release, which also lints TypeScript, so .ts files would be linted twice. Upgrade it:\n  ${cmd}`,
+			);
 		}
 	}
 	return 0;

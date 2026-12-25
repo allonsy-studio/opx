@@ -15,7 +15,12 @@ describe("runTestCommand", () => {
 	it("runs the test task's plugins with the args, telling you how to enable one when there is none", async () => {
 		expect(await runTestCommand(ctx, ["--coverage", "src"])).toBe(7);
 
-		expect(runTaskSerially).toHaveBeenCalledWith(ctx, "test", ["--coverage", "src"], "opx: no test plugin is detected. Run `opx enable test` to set one up.");
+		expect(runTaskSerially).toHaveBeenCalledWith(
+			ctx,
+			"test",
+			["--coverage", "src"],
+			"opx: no test plugin is detected. Run `opx enable test` to set one up.",
+		);
 	});
 });
 
@@ -25,7 +30,12 @@ describe("opx test --help", () => {
 		register(program);
 		const test = program.commands.find((command) => command.name() === "test")!;
 		let out = "";
-		test.configureOutput({ writeOut: (text) => { out += text; }, writeErr: () => {} });
+		test.configureOutput({
+			writeOut: (text) => {
+				out += text;
+			},
+			writeErr: () => {},
+		});
 
 		test.outputHelp();
 

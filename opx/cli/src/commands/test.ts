@@ -16,7 +16,12 @@ import { runTaskSerially } from "../run-task.js";
  * @returns The first non-zero detector exit code, `1` if an enabled plugin couldn't be loaded, or `0` if all pass.
  */
 export function runTestCommand(ctx: DetectorContext, args: string[]): Promise<number> {
-	return runTaskSerially(ctx, "test", args, `${CLI_NAME}: no test plugin is detected. Run \`${CLI_NAME} enable test\` to set one up.`);
+	return runTaskSerially(
+		ctx,
+		"test",
+		args,
+		`${CLI_NAME}: no test plugin is detected. Run \`${CLI_NAME} enable test\` to set one up.`,
+	);
 }
 
 export default function register(program: Command): void {
@@ -26,6 +31,9 @@ export default function register(program: Command): void {
 		.argument("[args...]", "paths and flags forwarded to the test plugin (e.g. --coverage)")
 		.allowUnknownOption(true)
 		.allowExcessArguments(true)
-		.addHelpText("after", "\nFlags:\n  --coverage  run the tests under c8 and check the test.coverage thresholds\n  any other flag goes to `node --test`, such as --test-name-pattern or --test-timeout\n")
+		.addHelpText(
+			"after",
+			"\nFlags:\n  --coverage  run the tests under c8 and check the test.coverage thresholds\n  any other flag goes to `node --test`, such as --test-name-pattern or --test-timeout\n",
+		)
 		.action(toAction(runTestCommand));
 }

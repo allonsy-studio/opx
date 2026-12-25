@@ -13,7 +13,10 @@ export type UiOptions = {
 };
 
 /** Colors follow the usual conventions: `NO_COLOR` wins, then `FORCE_COLOR`, then a TTY. */
-export function supportsColor(env: Record<string, string | undefined> = process.env, isTTY = Boolean(process.stdout.isTTY)): boolean {
+export function supportsColor(
+	env: Record<string, string | undefined> = process.env,
+	isTTY = Boolean(process.stdout.isTTY),
+): boolean {
 	if ("NO_COLOR" in env) return false;
 	if (env.FORCE_COLOR === "0" || env.FORCE_COLOR === "false") return false;
 	if (env.FORCE_COLOR) return true;
@@ -21,7 +24,10 @@ export function supportsColor(env: Record<string, string | undefined> = process.
 }
 
 /** Unicode everywhere except the legacy Windows console. */
-export function supportsUnicode(env: Record<string, string | undefined> = process.env, platform: string = process.platform): boolean {
+export function supportsUnicode(
+	env: Record<string, string | undefined> = process.env,
+	platform: string = process.platform,
+): boolean {
 	if (platform !== "win32") return env.TERM !== "linux";
 	return Boolean(env.WT_SESSION || env.CI || env.TERM_PROGRAM === "vscode" || env.TERM === "xterm-256color");
 }
@@ -75,9 +81,18 @@ export function createUi(options: UiOptions = {}): Ui {
 	const err = options.err ?? ((line: string) => console.error(line));
 	const color = options.color ?? supportsColor();
 	const sym = (options.unicode ?? supportsUnicode()) ? SYMBOLS.unicode : SYMBOLS.ascii;
-	const paint = (open: number, close: number) => (text: string) => (color ? `\x1b[${open}m${text}\x1b[${close}m` : text);
-	const c = { bold: paint(1, 22), dim: paint(2, 22), red: paint(31, 39), green: paint(32, 39), yellow: paint(33, 39), cyan: paint(36, 39) };
-	const line = (symbol: string, text: string, detail?: string) => `  ${symbol} ${text}${detail ? `  ${c.dim(detail)}` : ""}`;
+	const paint = (open: number, close: number) => (text: string) =>
+		color ? `\x1b[${open}m${text}\x1b[${close}m` : text;
+	const c = {
+		bold: paint(1, 22),
+		dim: paint(2, 22),
+		red: paint(31, 39),
+		green: paint(32, 39),
+		yellow: paint(33, 39),
+		cyan: paint(36, 39),
+	};
+	const line = (symbol: string, text: string, detail?: string) =>
+		`  ${symbol} ${text}${detail ? `  ${c.dim(detail)}` : ""}`;
 
 	return {
 		colors: c,
@@ -118,7 +133,9 @@ export function createUi(options: UiOptions = {}): Ui {
 		},
 		/** An aligned table with a dim header row. */
 		table(header: Row, rows: Row[]): void {
-			const widths = header.map((cell, i) => Math.max(visible(cell), ...rows.map((row) => visible(row[i] ?? ""))));
+			const widths = header.map((cell, i) =>
+				Math.max(visible(cell), ...rows.map((row) => visible(row[i] ?? ""))),
+			);
 			const pad = (cell: string, i: number) => cell + " ".repeat(Math.max(0, (widths[i] ?? 0) - visible(cell)));
 			out(`  ${c.dim(header.map(pad).join("   ").trimEnd())}`);
 			for (const row of rows) out(`  ${row.map(pad).join("   ").trimEnd()}`);

@@ -56,7 +56,17 @@ describe("runTaskSerially", () => {
 
 	it("forwards the args verbatim to each plugin, empty included", async () => {
 		const seen: string[][] = [];
-		load.mockResolvedValue({ detectors: [detector({ run: async (_c, args) => { seen.push(args); return 0; } })], failures: [] });
+		load.mockResolvedValue({
+			detectors: [
+				detector({
+					run: async (_c, args) => {
+						seen.push(args);
+						return 0;
+					},
+				}),
+			],
+			failures: [],
+		});
 
 		await runTaskSerially(ctx, "test", ["--coverage", "src"], NONE);
 		await runTaskSerially(ctx, "test", [], NONE);
@@ -72,7 +82,14 @@ describe("runTaskSerially", () => {
 
 	it("returns the first non-zero exit code, and still runs the rest", async () => {
 		const ran: string[] = [];
-		const make = (name: string, code: number) => detector({ shortName: name, run: async () => { ran.push(name); return code; } });
+		const make = (name: string, code: number) =>
+			detector({
+				shortName: name,
+				run: async () => {
+					ran.push(name);
+					return code;
+				},
+			});
 		load.mockResolvedValue({ detectors: [make("ok", 0), make("bad", 2), make("worse", 3)], failures: [] });
 
 		expect(await runTaskSerially(ctx, "test", [], NONE)).toBe(2);

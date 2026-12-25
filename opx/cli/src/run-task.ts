@@ -14,7 +14,12 @@ import builtIns, { reportLoadFailures, type RunnableTask } from "./built-in.js";
  * @param none - What to print when no plugin is enabled for the task.
  * @returns The first non-zero plugin exit code, `1` if an enabled plugin couldn't be loaded, or `0` if all pass, or none is enabled.
  */
-export async function runTaskSerially(ctx: DetectorContext, task: RunnableTask, args: string[], none: string): Promise<number> {
+export async function runTaskSerially(
+	ctx: DetectorContext,
+	task: RunnableTask,
+	args: string[],
+	none: string,
+): Promise<number> {
 	const { detectors, failures } = await builtIns.loadTask(ctx, task);
 	reportLoadFailures(failures);
 

@@ -20,17 +20,17 @@ opx <command> [options]
 
 ### Commands
 
-| Command | What it does |
-|---|---|
-| `opx scan` | Scan the committed tree and report which detectors would activate. |
-| `opx init` | Interactive setup (`--yes` or `--accept js,md` skips the prompts): pick detectors, install packages, wire a `lint` script, the post-commit hook, and the git hooks your plugins declare, and, with `--cleanup`, show what your enabled plugins suggest dropping, deleting only empty files git can restore. |
-| `opx enable <name>` | Enable a detector by short name (`js`, `ts`, `md`, `json`, ...) or package id. First-party ids resolve to their short name; a third-party id goes under the tasks its detectors declare, or pass `--task lint\|build`. |
-| `opx disable <name>` | Disable a detector (also accepts `--task`). Removes the git hook lines opx wrote for it. |
-| `opx lint [paths...]` | Run every enabled lint detector. `--fix` auto-fixes where supported. |
-| `opx build [paths...]` | Run every enabled build detector. |
-| `opx release [args...]` | Drive the release flow; forwards subcommands to the releaser (changesets). |
-| `opx test [--coverage] [args...]` | Run the enabled test plugin (`node --test`); `--coverage` runs c8 and checks thresholds. |
-| `opx hook <name>` | Internal — invoked by git hooks. Runs every enabled plugin that declared the hook `<name>` and exits with the first failure's code. |
+| Command                           | What it does                                                                                                                                                                                                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `opx scan`                        | Scan the committed tree and report which detectors would activate.                                                                                                                                                                                                                                          |
+| `opx init`                        | Interactive setup (`--yes` or `--accept js,md` skips the prompts): pick detectors, install packages, wire a `lint` script, the post-commit hook, and the git hooks your plugins declare, and, with `--cleanup`, show what your enabled plugins suggest dropping, deleting only empty files git can restore. |
+| `opx enable <name>`               | Enable a detector by short name (`js`, `ts`, `md`, `json`, ...) or package id. First-party ids resolve to their short name; a third-party id goes under the tasks its detectors declare, or pass `--task lint\|build`.                                                                                      |
+| `opx disable <name>`              | Disable a detector (also accepts `--task`). Removes the git hook lines opx wrote for it.                                                                                                                                                                                                                    |
+| `opx lint [paths...]`             | Run every enabled lint detector. `--fix` auto-fixes where supported.                                                                                                                                                                                                                                        |
+| `opx build [paths...]`            | Run every enabled build detector.                                                                                                                                                                                                                                                                           |
+| `opx release [args...]`           | Drive the release flow; forwards subcommands to the releaser (changesets).                                                                                                                                                                                                                                  |
+| `opx test [--coverage] [args...]` | Run the enabled test plugin (`node --test`); `--coverage` runs c8 and checks thresholds.                                                                                                                                                                                                                    |
+| `opx hook <name>`                 | Internal — invoked by git hooks. Runs every enabled plugin that declared the hook `<name>` and exits with the first failure's code.                                                                                                                                                                         |
 
 Run `opx <command> --help` for per-command flags.
 
@@ -52,12 +52,12 @@ Don't hand-edit `.opx/state.json`. Use `opx enable <name>` and `opx disable <nam
 
 ```json
 {
-  "version": 1,
-  "lint": {
-    "js": true,
-    "json": true
-  },
-  "release": true
+	"version": 1,
+	"lint": {
+		"js": true,
+		"json": true
+	},
+	"release": true
 }
 ```
 

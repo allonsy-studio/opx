@@ -24,7 +24,8 @@ export type CoverageSettings = {
 };
 
 /** Whether a value is a plain object, not `null` or an array. */
-const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
+const isObject = (value: unknown): value is Record<string, unknown> =>
+	typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
  * Read the coverage thresholds from the `test` setting.
@@ -46,7 +47,9 @@ export function coverageSettings(setting: unknown): CoverageSettings {
 		} else {
 			result.invalid.push({
 				key: `test.coverage.${key}`,
-				expected: (METRICS as readonly string[]).includes(key) ? "a number from 0 to 100" : `one of ${METRICS.join(", ")}`,
+				expected: (METRICS as readonly string[]).includes(key)
+					? "a number from 0 to 100"
+					: `one of ${METRICS.join(", ")}`,
 			});
 		}
 	}

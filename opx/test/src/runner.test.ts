@@ -32,7 +32,13 @@ function setup(test: unknown, exec: { code?: number; error?: Error }, totals?: C
 	return { ctx, deps, calls, readTotals, text: () => out.join(""), errors: () => err.join("\n") };
 }
 
-const totals = (over: Partial<CoverageTotals> = {}): CoverageTotals => ({ lines: 99, statements: 99, functions: 95, branches: 95, ...over });
+const totals = (over: Partial<CoverageTotals> = {}): CoverageTotals => ({
+	lines: 99,
+	statements: 99,
+	functions: 95,
+	branches: 95,
+	...over,
+});
 
 describe("runTest without coverage", () => {
 	it("runs node --test in the repository and passes the other arguments through", async () => {
@@ -41,7 +47,13 @@ describe("runTest without coverage", () => {
 		const code = await runTest(ctx, ["src/a.test.js", "--test-name-pattern=x"], deps);
 
 		expect(code).toBe(0);
-		expect(calls).toEqual([{ command: process.execPath, args: ["--test", "--test-reporter=spec", "src/a.test.js", "--test-name-pattern=x"], cwd: "/repo" }]);
+		expect(calls).toEqual([
+			{
+				command: process.execPath,
+				args: ["--test", "--test-reporter=spec", "src/a.test.js", "--test-name-pattern=x"],
+				cwd: "/repo",
+			},
+		]);
 		expect(readTotals).not.toHaveBeenCalled();
 		expect(text()).toContain("Tests passed");
 	});
@@ -91,7 +103,20 @@ describe("runTest --coverage", () => {
 
 		const reportDir = join("/repo", "coverage");
 		expect(calls).toEqual([
-			{ command: process.execPath, args: ["/c8/bin/c8.js", "--reporter=json-summary", "--reports-dir", reportDir, process.execPath, "--test", "--test-reporter=spec", "src"], cwd: "/repo" },
+			{
+				command: process.execPath,
+				args: [
+					"/c8/bin/c8.js",
+					"--reporter=json-summary",
+					"--reports-dir",
+					reportDir,
+					process.execPath,
+					"--test",
+					"--test-reporter=spec",
+					"src",
+				],
+				cwd: "/repo",
+			},
 		]);
 		expect(readTotals).toHaveBeenCalledWith(join(reportDir, "coverage-summary.json"));
 	});
@@ -104,7 +129,11 @@ describe("runTest --coverage", () => {
 	});
 
 	it("fails with 1 and names each metric below its threshold", async () => {
-		const { ctx, deps, text, errors } = setup({ coverage: { lines: 98, branches: 94, functions: 90 } }, {}, totals({ lines: 97.5, branches: 80 }));
+		const { ctx, deps, text, errors } = setup(
+			{ coverage: { lines: 98, branches: 94, functions: 90 } },
+			{},
+			totals({ lines: 97.5, branches: 80 }),
+		);
 
 		expect(await runTest(ctx, ["--coverage"], deps)).toBe(1);
 
@@ -137,15 +166,18 @@ describe("runTest --coverage", () => {
 		expect(readTotals).not.toHaveBeenCalled();
 	});
 
-	it.each([98, false])("stops before running anything when test.coverage is %j, so a gate is never silently off", async (coverage) => {
-		const { ctx, deps, errors, text, calls } = setup({ coverage }, {}, totals());
+	it.each([98, false])(
+		"stops before running anything when test.coverage is %j, so a gate is never silently off",
+		async (coverage) => {
+			const { ctx, deps, errors, text, calls } = setup({ coverage }, {}, totals());
 
-		expect(await runTest(ctx, ["--coverage"], deps)).toBe(1);
+			expect(await runTest(ctx, ["--coverage"], deps)).toBe(1);
 
-		expect(calls).toEqual([]);
-		expect(errors()).toContain("Invalid test.coverage");
-		expect(text()).toContain("without --coverage");
-	});
+			expect(calls).toEqual([]);
+			expect(errors()).toContain("Invalid test.coverage");
+			expect(text()).toContain("without --coverage");
+		},
+	);
 
 	it("fails on an unknown metric under --coverage", async () => {
 		const { ctx, deps, errors, calls } = setup({ coverage: { lines: 98, files: 80 } }, {}, totals());

@@ -13,6 +13,11 @@ describe("runReleaseCommand", () => {
 	it("runs the release task's plugins with the args, telling you how to enable one when there is none", async () => {
 		expect(await runReleaseCommand(ctx, ["add", "--empty"])).toBe(7);
 
-		expect(runTaskSerially).toHaveBeenCalledWith(ctx, "release", ["add", "--empty"], "opx: no releaser is detected. Run `opx init` to set one up.");
+		expect(runTaskSerially).toHaveBeenCalledWith(
+			ctx,
+			"release",
+			["add", "--empty"],
+			"opx: no releaser is detected. Run `opx init` to set one up.",
+		);
 	});
 });

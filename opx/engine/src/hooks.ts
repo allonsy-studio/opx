@@ -2,7 +2,8 @@ import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync }
 import { join } from "node:path";
 
 /** What opx runs for a hook: the local binary directly, since `npx` adds about a second. */
-const runner = (args: string): string => `if [ -f .pnp.cjs ]; then yarn opx ${args}; else PATH="node_modules/.bin:$PATH" opx ${args}; fi`;
+const runner = (args: string): string =>
+	`if [ -f .pnp.cjs ]; then yarn opx ${args}; else PATH="node_modules/.bin:$PATH" opx ${args}; fi`;
 
 /**
  * The line that runs `opx` with `args` from a git hook.
@@ -42,7 +43,8 @@ const OPX_LINE = /^\(? ?if \[ -f \.pnp\.cjs \]; then yarn opx /;
 const commandOf = (line: string): string | undefined => COMMAND.exec(line)?.[0];
 
 /** Whether `line` is one opx wrote for the same command as `line`. */
-const isOurs = (line: string, target: string): boolean => OPX_LINE.test(line.trim()) && commandOf(line) === commandOf(target);
+const isOurs = (line: string, target: string): boolean =>
+	OPX_LINE.test(line.trim()) && commandOf(line) === commandOf(target);
 
 /** The hook file a name maps to. */
 const hookPath = (cwd: string, name: string): string => join(cwd, ".husky", name);

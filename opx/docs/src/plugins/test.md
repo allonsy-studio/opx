@@ -39,17 +39,17 @@ It exits with `node --test`'s own exit code when a test fails, and `1` when test
 
 ```json
 {
-  "version": 1,
-  "test": { "coverage": { "lines": 98, "branches": 94 } }
+	"version": 1,
+	"test": { "coverage": { "lines": 98, "branches": 94 } }
 }
 ```
 
-| Setting | Meaning |
-| --- | --- |
-| `coverage.lines` | Minimum percentage of lines covered |
+| Setting               | Meaning                                  |
+| --------------------- | ---------------------------------------- |
+| `coverage.lines`      | Minimum percentage of lines covered      |
 | `coverage.statements` | Minimum percentage of statements covered |
-| `coverage.functions` | Minimum percentage of functions covered |
-| `coverage.branches` | Minimum percentage of branches covered |
+| `coverage.functions`  | Minimum percentage of functions covered  |
+| `coverage.branches`   | Minimum percentage of branches covered   |
 
 Each is a number from 0 to 100, and a metric you leave out isn't checked. With no thresholds, `--coverage` prints the table and passes.
 

@@ -29,7 +29,9 @@ describe("opxTestDetector", () => {
 	it("lists exactly the third-party packages it ships, pinned", async () => {
 		const { readFileSync } = await import("node:fs");
 		const { fileURLToPath } = await import("node:url");
-		const pkg = JSON.parse(readFileSync(fileURLToPath(new URL("../package.json", import.meta.url)), "utf8")) as { dependencies: Record<string, string> };
+		const pkg = JSON.parse(readFileSync(fileURLToPath(new URL("../package.json", import.meta.url)), "utf8")) as {
+			dependencies: Record<string, string>;
+		};
 		const bundled = Object.entries(pkg.dependencies).filter(([name]) => !name.startsWith("@allons-y/"));
 
 		expect(opxTestDetector.describe(ctx(true)).bundledDeps).toEqual(bundled.map(([name]) => name));
