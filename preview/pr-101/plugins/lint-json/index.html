@@ -70,6 +70,7 @@
 				<li><a href="/opx/preview/pr-101/plugins/lint-json/" aria-current="page">lint-json</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/preview/pr-101/plugins/format/">format</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/release/">release</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/test/">test</a></li>
 			</ul>
@@ -127,13 +128,13 @@
 <h2 id="configure" tabindex="-1"><a class="header-anchor" href="#configure">Configure</a></h2>
 <p>Opt in to JSONC and JSON5 with <code>dialects</code>:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"json"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"dialects"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"jsonc"</span><span class="token punctuation">,</span> <span class="token string">"json5"</span><span class="token punctuation">]</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"json"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"dialects"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"jsonc"</span><span class="token punctuation">,</span> <span class="token string">"json5"</span><span class="token punctuation">]</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <p>Or replace the bundled config with your own flat config:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"json"</span><span class="token operator">:</span> <span class="token string">"./eslint.json.config.js"</span> <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"json"</span><span class="token operator">:</span> <span class="token string">"./eslint.json.config.js"</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <h2 id="export" tabindex="-1"><a class="header-anchor" href="#export">Export</a></h2>
 <p>The flat config is exported at <code>@allons-y/opx-lint-json/eslint.config.js</code>. See <a href="../../guides/compose-eslint/">Compose your ESLint config</a>.</p>

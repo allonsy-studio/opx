@@ -70,6 +70,7 @@
 				<li><a href="/opx/preview/pr-101/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/preview/pr-101/plugins/format/">format</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/release/">release</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/test/">test</a></li>
 			</ul>
@@ -98,19 +99,19 @@
 <span class="token key atrule">on</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>push<span class="token punctuation">,</span> pull_request<span class="token punctuation">]</span>
 
 <span class="token key atrule">jobs</span><span class="token punctuation">:</span>
-  <span class="token key atrule">lint</span><span class="token punctuation">:</span>
-    <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
-    <span class="token key atrule">steps</span><span class="token punctuation">:</span>
-      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v6
-      <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/setup<span class="token punctuation">-</span>node@v4
-        <span class="token key atrule">with</span><span class="token punctuation">:</span>
-          <span class="token key atrule">node-version</span><span class="token punctuation">:</span> <span class="token number">24</span>
-          <span class="token key atrule">cache</span><span class="token punctuation">:</span> yarn
-      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn install <span class="token punctuation">-</span><span class="token punctuation">-</span>immutable
-      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn opx lint</code></pre>
+    <span class="token key atrule">lint</span><span class="token punctuation">:</span>
+        <span class="token key atrule">runs-on</span><span class="token punctuation">:</span> ubuntu<span class="token punctuation">-</span>latest
+        <span class="token key atrule">steps</span><span class="token punctuation">:</span>
+            <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/checkout@v6
+            <span class="token punctuation">-</span> <span class="token key atrule">uses</span><span class="token punctuation">:</span> actions/setup<span class="token punctuation">-</span>node@v4
+              <span class="token key atrule">with</span><span class="token punctuation">:</span>
+                  <span class="token key atrule">node-version</span><span class="token punctuation">:</span> <span class="token number">24</span>
+                  <span class="token key atrule">cache</span><span class="token punctuation">:</span> yarn
+            <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn install <span class="token punctuation">-</span><span class="token punctuation">-</span>immutable
+            <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn opx lint</code></pre>
 <h2 id="fail-when-a-plugin-is-missing" tabindex="-1"><a class="header-anchor" href="#fail-when-a-plugin-is-missing">Fail when a plugin is missing</a></h2>
 <p><code>opx scan --strict</code> exits <code>1</code> when your repository contains files that an available plugin could lint but that aren't enabled. Use it to catch a new language arriving without tooling:</p>
-<pre class="language-yaml"><code class="language-yaml">      <span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn opx scan <span class="token punctuation">-</span><span class="token punctuation">-</span>strict</code></pre>
+<pre class="language-yaml"><code class="language-yaml"><span class="token punctuation">-</span> <span class="token key atrule">run</span><span class="token punctuation">:</span> yarn opx scan <span class="token punctuation">-</span><span class="token punctuation">-</span>strict</code></pre>
 <p>For a machine-readable result, add <code>--json</code>; see the <a href="../../cli/scan/"><code>opx scan</code> reference</a>.</p>
 <h2 id="pull-requests-from-forks" tabindex="-1"><a class="header-anchor" href="#pull-requests-from-forks">Pull requests from forks</a></h2>
 <p>A pull request can change <code>.opx/config.json</code>, ESLint configs, and dependencies, and <code>opx lint</code> runs all of them. See the <a href="../../concepts/#trust-model">trust model</a>. For public repositories:</p>

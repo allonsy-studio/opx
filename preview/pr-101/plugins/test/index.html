@@ -70,6 +70,7 @@
 				<li><a href="/opx/preview/pr-101/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-ts/">lint-ts</a></li>
+				<li><a href="/opx/preview/pr-101/plugins/format/">format</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/release/">release</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/test/" aria-current="page">test</a></li>
 			</ul>
@@ -107,8 +108,8 @@ opx <span class="token builtin class-name">test</span> <span class="token parame
 <h2 id="coverage" tabindex="-1"><a class="header-anchor" href="#coverage">Coverage</a></h2>
 <p><code>--coverage</code> runs the tests under <a href="https://github.com/bcoe/c8"><code>c8</code></a>, which the plugin bundles, and writes a <code>json-summary</code> report to <code>coverage/</code>. opx reads the totals and compares them with the thresholds you set. Without <code>--coverage</code>, thresholds are not checked.</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"test"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"coverage"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"lines"</span><span class="token operator">:</span> <span class="token number">98</span><span class="token punctuation">,</span> <span class="token property">"branches"</span><span class="token operator">:</span> <span class="token number">94</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"test"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"coverage"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"lines"</span><span class="token operator">:</span> <span class="token number">98</span><span class="token punctuation">,</span> <span class="token property">"branches"</span><span class="token operator">:</span> <span class="token number">94</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <table>
 <thead>

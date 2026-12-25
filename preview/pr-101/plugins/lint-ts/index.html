@@ -70,6 +70,7 @@
 				<li><a href="/opx/preview/pr-101/plugins/lint-json/">lint-json</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-md/">lint-md</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/lint-ts/" aria-current="page">lint-ts</a></li>
+				<li><a href="/opx/preview/pr-101/plugins/format/">format</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/release/">release</a></li>
 				<li><a href="/opx/preview/pr-101/plugins/test/">test</a></li>
 			</ul>
@@ -92,20 +93,20 @@
 	</aside>
 	<main id="main" class="docs-content" data-pagefind-body="">
 		<h1 data-pagefind-meta="title">lint-ts</h1>
-		<p><code>@allons-y/opx-lint-ts</code> lints <strong>TypeScript</strong> with ESLint, <a href="https://typescript-eslint.io"><code>typescript-eslint</code></a>, and <a href="https://eslint.style"><code>@stylistic/eslint-plugin</code></a>, pre-configured. The same config owns both lint rules and formatting, so there's no separate Prettier step. JavaScript is covered by <a href="../lint-js/">lint-js</a>.</p>
+		<p><code>@allons-y/opx-lint-ts</code> lints <strong>TypeScript</strong> with ESLint and <a href="https://typescript-eslint.io"><code>typescript-eslint</code></a>, pre-configured. It checks code only; <a href="../format/">format</a> owns layout. JavaScript is covered by <a href="../lint-js/">lint-js</a>.</p>
 <h2 id="install" tabindex="-1"><a class="header-anchor" href="#install">Install</a></h2>
 <pre class="language-sh"><code class="language-sh"><span class="token function">yarn</span> <span class="token function">add</span> <span class="token parameter variable">--dev</span> @allons-y/opx-lint-ts</code></pre>
 <p><code>typescript</code> 5 or 6 is a required peer dependency, because <code>typescript-eslint</code> loads it. Most projects already have it; if yours doesn't, your package manager warns, and <code>opx init</code> installs it for you. TypeScript 7 is not supported yet: it has no programmatic API for <code>typescript-eslint</code> to load. The supported range is this package's <code>peerDependencies</code>. opx never changes a version your project already uses; it warns if that version is outside the range. See <a href="../../cli/init/#peer-dependencies">Peer dependencies</a>. Then turn the plugin on in <code>.opx/config.json</code>:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"ts"</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"ts"</span><span class="token operator">:</span> <span class="token boolean">true</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <h2 id="move-from-lint-js-0.x" tabindex="-1"><a class="header-anchor" href="#move-from-lint-js-0.x">Move from lint-js 0.x</a></h2>
 <p><code>@allons-y/opx-lint-js</code> 0.x also linted TypeScript. From 1.0 it lints JavaScript only, so upgrading it without adding lint-ts silently stops TypeScript linting. Running both versions side by side lints every <code>.ts</code> file twice, with two rule sets.</p>
 <ol>
 <li>
 <p>Install lint-ts &amp; a JavaScript-only lint-js in one step:</p>
-<pre class="language-sh"><code class="language-sh"><span class="token function">yarn</span> <span class="token function">add</span> <span class="token parameter variable">--dev</span> @allons-y/opx-lint-ts <span class="token string">"@allons-y/opx-lint-js@^1.0.0-beta.1"</span></code></pre>
+<pre class="language-sh"><code class="language-sh"><span class="token function">yarn</span> <span class="token function">add</span> <span class="token parameter variable">--dev</span> @allons-y/opx-lint-ts <span class="token string">"@allons-y/opx-lint-js@>=1.0.0-beta.1"</span></code></pre>
 </li>
 <li>
 <p>Run <code>opx enable ts</code>. When your other lint plugins all point at your own <code>eslint.config.js</code>, <code>ts</code> points there too.</p>
@@ -134,7 +135,7 @@
 <tbody>
 <tr>
 <td><code>.ts</code>, <code>.tsx</code>, <code>.mts</code>, <code>.cts</code></td>
-<td><code>typescript-eslint</code>, <code>@stylistic/eslint-plugin</code></td>
+<td><code>typescript-eslint</code></td>
 </tr>
 </tbody>
 </table>
@@ -142,17 +143,14 @@
 <h2 id="configure" tabindex="-1"><a class="header-anchor" href="#configure">Configure</a></h2>
 <p>Use your own flat config instead of the bundled one:</p>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
-  <span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"ts"</span><span class="token operator">:</span> <span class="token string">"./eslint.config.js"</span> <span class="token punctuation">}</span>
+	<span class="token property">"version"</span><span class="token operator">:</span> <span class="token number">1</span><span class="token punctuation">,</span>
+	<span class="token property">"lint"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"ts"</span><span class="token operator">:</span> <span class="token string">"./eslint.config.js"</span> <span class="token punctuation">}</span>
 <span class="token punctuation">}</span></code></pre>
 <h2 id="export" tabindex="-1"><a class="header-anchor" href="#export">Export</a></h2>
 <p>The flat config is exported as a plain array at <code>@allons-y/opx-lint-ts/eslint.config.js</code>:</p>
 <pre class="language-js"><code class="language-js"><span class="token keyword">import</span> ts <span class="token keyword">from</span> <span class="token string">"@allons-y/opx-lint-ts/eslint.config.js"</span><span class="token punctuation">;</span>
 
-<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token punctuation">[</span>
-	<span class="token operator">...</span>ts<span class="token punctuation">,</span>
-	<span class="token punctuation">{</span> <span class="token literal-property property">files</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"**/*.ts"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token literal-property property">rules</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token string-property property">"no-console"</span><span class="token operator">:</span> <span class="token string">"warn"</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
-<span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
+<span class="token keyword">export</span> <span class="token keyword">default</span> <span class="token punctuation">[</span><span class="token operator">...</span>ts<span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">files</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"**/*.ts"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token literal-property property">rules</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token string-property property">"no-console"</span><span class="token operator">:</span> <span class="token string">"warn"</span> <span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre>
 
 	</main>
 </div>

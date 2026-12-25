@@ -21,6 +21,6 @@ To adopt opx: install `@allons-y/opx-cli`, run `opx scan --json`, then `opx init
 ## Reference
 
 - [Configuration](https://projects.allons-y.studio/opx/config/): every key in `.opx/config.json`.
-- [Plugins](https://projects.allons-y.studio/opx/plugins/): lint-js, lint-ts, lint-json, lint-md, release.
+- [Plugins](https://projects.allons-y.studio/opx/plugins/): format, lint-js, lint-ts, lint-json, lint-md, release.
 - [Use opx in CI](https://projects.allons-y.studio/opx/guides/ci/)
 - [Writing a plugin](https://projects.allons-y.studio/opx/guides/writing-a-detector/)
